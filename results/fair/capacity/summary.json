@@ -1,15 +1,24 @@
 {
   "config": {
-    "LABEL": "v3/capacity",
-    "STEP": 25,
+    "LABEL": "fair/capacity",
+    "STEP": 30,
     "SLO_P99_MS": 500,
     "BISECT": 3,
     "K_MAX": 16,
-    "MIX": {
-      "small": 300,
-      "large": 10,
-      "batch": 3
-    },
+    "MIX": [
+      {
+        "payload": "small",
+        "rate": 200
+      },
+      {
+        "payload": "large",
+        "rate": 6
+      },
+      {
+        "payload": "batch",
+        "rate": 2
+      }
+    ],
     "LAT": {
       "s3": [
         40,
@@ -30,249 +39,46 @@
       "go",
       "rust"
     ],
-    "SEED": "7",
-    "cpus": 1,
-    "memory": "2g"
+    "SEED": "16",
+    "PIN": {
+      "server": "3",
+      "loadgen": "2",
+      "deps": "0-1"
+    }
   },
   "results": [
     {
-      "lang": "rust",
-      "k": 3.75,
-      "steps": [
-        {
-          "k": 1,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.15630424898087175,
-          "rssMb": 57.4296875,
-          "classes": {
-            "small": {
-              "target": 300,
-              "achieved": 300,
-              "p50ms": 55.564128999999994,
-              "p99ms": 92.73908899999999,
-              "failed": 0,
-              "requests": 7500
-            },
-            "large": {
-              "target": 10,
-              "achieved": 10,
-              "p50ms": 64.585859,
-              "p99ms": 94.781001,
-              "failed": 0,
-              "requests": 250
-            },
-            "batch": {
-              "target": 3,
-              "achieved": 3,
-              "p50ms": 82.240946,
-              "p99ms": 124.419854,
-              "failed": 0,
-              "requests": 75
-            }
-          }
-        },
-        {
-          "k": 2,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.1820493836671803,
-          "rssMb": 68.390625,
-          "classes": {
-            "small": {
-              "target": 600,
-              "achieved": 600,
-              "p50ms": 54.11134,
-              "p99ms": 110.432051,
-              "failed": 0,
-              "requests": 15000
-            },
-            "large": {
-              "target": 20,
-              "achieved": 20,
-              "p50ms": 59.789203,
-              "p99ms": 108.388014,
-              "failed": 0,
-              "requests": 500
-            },
-            "batch": {
-              "target": 6,
-              "achieved": 6,
-              "p50ms": 77.554498,
-              "p99ms": 124.898519,
-              "failed": 0,
-              "requests": 150
-            }
-          }
-        },
-        {
-          "k": 4,
-          "pass": false,
-          "reason": "small p99 1124 ms, large p99 1467 ms, batch p99 1490 ms",
-          "cpuUtilization": 0.4131091778202677,
-          "rssMb": 153.80859375,
-          "classes": {
-            "small": {
-              "target": 1200,
-              "achieved": 1200,
-              "p50ms": 61.543116000000005,
-              "p99ms": 1123.7250889999998,
-              "failed": 0,
-              "requests": 30000
-            },
-            "large": {
-              "target": 40,
-              "achieved": 40,
-              "p50ms": 66.025773,
-              "p99ms": 1466.709395,
-              "failed": 0,
-              "requests": 1000
-            },
-            "batch": {
-              "target": 12,
-              "achieved": 12,
-              "p50ms": 78.845369,
-              "p99ms": 1489.85969,
-              "failed": 0,
-              "requests": 300
-            }
-          }
-        },
-        {
-          "k": 3,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.3483342980628232,
-          "rssMb": 152.203125,
-          "classes": {
-            "small": {
-              "target": 900,
-              "achieved": 899.96,
-              "p50ms": 57.337883999999995,
-              "p99ms": 319.22853699999996,
-              "failed": 0,
-              "requests": 22499
-            },
-            "large": {
-              "target": 30,
-              "achieved": 30,
-              "p50ms": 62.913698000000004,
-              "p99ms": 329.10948,
-              "failed": 0,
-              "requests": 750
-            },
-            "batch": {
-              "target": 9,
-              "achieved": 9,
-              "p50ms": 79.659597,
-              "p99ms": 358.008239,
-              "failed": 0,
-              "requests": 225
-            }
-          }
-        },
-        {
-          "k": 3.5,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.33843033703605413,
-          "rssMb": 159.2578125,
-          "classes": {
-            "small": {
-              "target": 1050,
-              "achieved": 1050,
-              "p50ms": 56.157642,
-              "p99ms": 396.654065,
-              "failed": 0,
-              "requests": 26250
-            },
-            "large": {
-              "target": 35,
-              "achieved": 35,
-              "p50ms": 61.327832,
-              "p99ms": 468.084114,
-              "failed": 0,
-              "requests": 875
-            },
-            "batch": {
-              "target": 11,
-              "achieved": 11,
-              "p50ms": 77.580361,
-              "p99ms": 465.59049699999997,
-              "failed": 0,
-              "requests": 275
-            }
-          }
-        },
-        {
-          "k": 3.75,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.3342523634960448,
-          "rssMb": 158.62109375,
-          "classes": {
-            "small": {
-              "target": 1125,
-              "achieved": 1124.96,
-              "p50ms": 54.690439,
-              "p99ms": 124.79440799999999,
-              "failed": 0,
-              "requests": 28124
-            },
-            "large": {
-              "target": 38,
-              "achieved": 38,
-              "p50ms": 59.952337,
-              "p99ms": 142.12464,
-              "failed": 0,
-              "requests": 950
-            },
-            "batch": {
-              "target": 11,
-              "achieved": 11,
-              "p50ms": 77.347195,
-              "p99ms": 202.59831,
-              "failed": 0,
-              "requests": 275
-            }
-          }
-        }
-      ]
-    },
-    {
       "lang": "ts-bun",
-      "k": 4.5,
+      "k": 4,
       "steps": [
         {
           "k": 1,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.16664414536710234,
-          "rssMb": 58.515625,
+          "cpuUtilization": 0.20822345524140373,
+          "rssMb": 67.7421875,
+          "loadgenBusy": 0.261572606214331,
           "classes": {
             "small": {
-              "target": 300,
-              "achieved": 300,
-              "p50ms": 51.88799,
-              "p99ms": 82.52876,
+              "target": 200,
+              "p50ms": 49.881187,
+              "p99ms": 75.222475,
               "failed": 0,
-              "requests": 7500
+              "requests": 6001
             },
             "large": {
-              "target": 10,
-              "achieved": 10,
-              "p50ms": 59.85763,
-              "p99ms": 98.25379099999999,
+              "target": 6,
+              "p50ms": 56.948936,
+              "p99ms": 83.12961099999997,
               "failed": 0,
-              "requests": 250
+              "requests": 181
             },
             "batch": {
-              "target": 3,
-              "achieved": 3,
-              "p50ms": 79.504521,
-              "p99ms": 158.30704400000002,
+              "target": 2,
+              "p50ms": 77.437156,
+              "p99ms": 100.66598259999999,
               "failed": 0,
-              "requests": 75
+              "requests": 61
             }
           }
         },
@@ -280,32 +86,30 @@
           "k": 2,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.17142708734128514,
-          "rssMb": 52.15625,
+          "cpuUtilization": 0.3147709096702246,
+          "rssMb": 67.0234375,
+          "loadgenBusy": 0.41172781436186895,
           "classes": {
             "small": {
-              "target": 600,
-              "achieved": 600,
-              "p50ms": 50.633238999999996,
-              "p99ms": 150.614104,
+              "target": 400,
+              "p50ms": 52.281887,
+              "p99ms": 83.663075,
               "failed": 0,
-              "requests": 15000
+              "requests": 12001
             },
             "large": {
-              "target": 20,
-              "achieved": 20,
-              "p50ms": 57.837095999999995,
-              "p99ms": 166.25893,
+              "target": 12,
+              "p50ms": 61.037566999999996,
+              "p99ms": 99.15596599999998,
               "failed": 0,
-              "requests": 500
+              "requests": 361
             },
             "batch": {
-              "target": 6,
-              "achieved": 6,
-              "p50ms": 74.750786,
-              "p99ms": 167.789126,
+              "target": 4,
+              "p50ms": 79.99741499999999,
+              "p99ms": 134.852116,
               "failed": 0,
-              "requests": 150
+              "requests": 121
             }
           }
         },
@@ -313,203 +117,191 @@
           "k": 4,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.2975693789008982,
-          "rssMb": 59.078125,
+          "cpuUtilization": 0.453906246107859,
+          "rssMb": 61.7734375,
+          "loadgenBusy": 0.5826382452888477,
           "classes": {
             "small": {
-              "target": 1200,
-              "achieved": 1199.92,
-              "p50ms": 51.578981000000006,
-              "p99ms": 271.222753,
+              "target": 800,
+              "p50ms": 58.360177,
+              "p99ms": 110.987433,
               "failed": 0,
-              "requests": 29998
+              "requests": 24001
             },
             "large": {
-              "target": 40,
-              "achieved": 40,
-              "p50ms": 57.005603,
-              "p99ms": 275.601382,
+              "target": 24,
+              "p50ms": 65.562856,
+              "p99ms": 116.22934099999986,
               "failed": 0,
-              "requests": 1000
+              "requests": 721
             },
             "batch": {
-              "target": 12,
-              "achieved": 12,
-              "p50ms": 74.082334,
-              "p99ms": 310.180633,
+              "target": 8,
+              "p50ms": 87.61158400000001,
+              "p99ms": 168.36039139999997,
               "failed": 0,
-              "requests": 300
+              "requests": 241
             }
           }
         },
         {
           "k": 8,
           "pass": false,
-          "reason": "small p99 573 ms, large p99 584 ms, batch p99 608 ms",
-          "cpuUtilization": 0.6660014063628416,
-          "rssMb": 70.78515625,
+          "reason": "small p99 1561 ms, large p99 1756 ms, batch p99 1586 ms, 2525 requests not sent in time",
+          "cpuUtilization": 0.6774320398806044,
+          "rssMb": 92.9453125,
+          "loadgenBusy": 0.8835070508890251,
           "classes": {
             "small": {
-              "target": 2400,
-              "achieved": 2399.92,
-              "p50ms": 69.648287,
-              "p99ms": 573.4745780000001,
+              "target": 1600,
+              "p50ms": 646.050346,
+              "p99ms": 1560.870672,
               "failed": 0,
-              "requests": 59998
+              "requests": 45476
             },
             "large": {
-              "target": 80,
-              "achieved": 80,
-              "p50ms": 73.554505,
-              "p99ms": 583.7056590000001,
+              "target": 48,
+              "p50ms": 625.3089219999999,
+              "p99ms": 1755.763275,
               "failed": 0,
-              "requests": 2000
+              "requests": 1441
             },
             "batch": {
-              "target": 24,
-              "achieved": 24,
-              "p50ms": 92.00130700000001,
-              "p99ms": 607.859871,
+              "target": 16,
+              "p50ms": 642.269742,
+              "p99ms": 1585.8443479999999,
               "failed": 0,
-              "requests": 600
+              "requests": 481
             }
           }
         },
         {
           "k": 6,
           "pass": false,
-          "reason": "small p99 629 ms, large p99 696 ms, batch p99 723 ms",
-          "cpuUtilization": 0.5102431435814704,
-          "rssMb": 58.5546875,
+          "reason": "small p99 873 ms, large p99 899 ms, batch p99 921 ms",
+          "cpuUtilization": 0.5945472294533284,
+          "rssMb": 82.0546875,
+          "loadgenBusy": 0.7278869778869779,
           "classes": {
             "small": {
-              "target": 1800,
-              "achieved": 1799.88,
-              "p50ms": 56.949177,
-              "p99ms": 629.1495630000001,
+              "target": 1200,
+              "p50ms": 100.493674,
+              "p99ms": 872.8263979999999,
               "failed": 0,
-              "requests": 44997
+              "requests": 36001
             },
             "large": {
-              "target": 60,
-              "achieved": 60,
-              "p50ms": 61.474523000000005,
-              "p99ms": 695.519291,
+              "target": 36,
+              "p50ms": 107.99677299999999,
+              "p99ms": 899.0653222000001,
               "failed": 0,
-              "requests": 1500
+              "requests": 1081
             },
             "batch": {
-              "target": 18,
-              "achieved": 18,
-              "p50ms": 77.34043,
-              "p99ms": 722.594405,
+              "target": 12,
+              "p50ms": 152.105781,
+              "p99ms": 921.4205449999997,
               "failed": 0,
-              "requests": 450
+              "requests": 361
             }
           }
         },
         {
           "k": 5,
           "pass": false,
-          "reason": "small p99 1077 ms, large p99 1078 ms, batch p99 1101 ms",
-          "cpuUtilization": 0.42369221575355664,
-          "rssMb": 45.24609375,
+          "reason": "batch p99 679 ms",
+          "cpuUtilization": 0.5535042915130295,
+          "rssMb": 74.24609375,
+          "loadgenBusy": 0.7071755725190839,
           "classes": {
             "small": {
-              "target": 1500,
-              "achieved": 1499.96,
-              "p50ms": 54.819874999999996,
-              "p99ms": 1076.921343,
+              "target": 1000,
+              "p50ms": 85.41315499999999,
+              "p99ms": 457.975052,
               "failed": 0,
-              "requests": 37499
+              "requests": 30001
             },
             "large": {
-              "target": 50,
-              "achieved": 50,
-              "p50ms": 59.201929,
-              "p99ms": 1077.5320470000001,
+              "target": 30,
+              "p50ms": 95.414724,
+              "p99ms": 464.286402,
               "failed": 0,
-              "requests": 1250
+              "requests": 901
             },
             "batch": {
-              "target": 15,
-              "achieved": 15,
-              "p50ms": 76.71034999999999,
-              "p99ms": 1100.948803,
+              "target": 10,
+              "p50ms": 128.775252,
+              "p99ms": 679.00172,
               "failed": 0,
-              "requests": 375
+              "requests": 301
             }
           }
         },
         {
           "k": 4.5,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.38567452488860116,
-          "rssMb": 60.1875,
+          "pass": false,
+          "reason": "small p99 618 ms, large p99 602 ms, batch p99 750 ms",
+          "cpuUtilization": 0.537908665613285,
+          "rssMb": 78.40234375,
+          "loadgenBusy": 0.72262118491921,
           "classes": {
             "small": {
-              "target": 1350,
-              "achieved": 1350,
-              "p50ms": 54.060672,
-              "p99ms": 376.323634,
+              "target": 900,
+              "p50ms": 100.088199,
+              "p99ms": 617.6137384900001,
               "failed": 0,
-              "requests": 33750
+              "requests": 26990
             },
             "large": {
-              "target": 45,
-              "achieved": 45,
-              "p50ms": 58.069852999999995,
-              "p99ms": 461.99992299999997,
+              "target": 27,
+              "p50ms": 109.364953,
+              "p99ms": 602.4345989999998,
               "failed": 0,
-              "requests": 1125
+              "requests": 811
             },
             "batch": {
-              "target": 14,
-              "achieved": 14,
-              "p50ms": 75.846565,
-              "p99ms": 446.429489,
+              "target": 9,
+              "p50ms": 154.516101,
+              "p99ms": 750.0081599000014,
               "failed": 0,
-              "requests": 350
+              "requests": 271
             }
           }
         }
       ]
     },
     {
-      "lang": "ts",
-      "k": 2.75,
+      "lang": "rust",
+      "k": 5,
       "steps": [
         {
           "k": 1,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.39706713434707636,
-          "rssMb": 188.56640625,
+          "cpuUtilization": 0.23041830294530155,
+          "rssMb": 41.76953125,
+          "loadgenBusy": 0.43836405529953915,
           "classes": {
             "small": {
-              "target": 300,
-              "achieved": 300,
-              "p50ms": 52.956970999999996,
-              "p99ms": 118.12044200000001,
+              "target": 200,
+              "p50ms": 58.463505999999995,
+              "p99ms": 96.008274,
               "failed": 0,
-              "requests": 7500
+              "requests": 6001
             },
             "large": {
-              "target": 10,
-              "achieved": 10,
-              "p50ms": 60.474087000000004,
-              "p99ms": 147.65249,
+              "target": 6,
+              "p50ms": 69.886816,
+              "p99ms": 112.51365699999997,
               "failed": 0,
-              "requests": 250
+              "requests": 181
             },
             "batch": {
-              "target": 3,
-              "achieved": 3,
-              "p50ms": 83.54522,
-              "p99ms": 161.02006599999999,
+              "target": 2,
+              "p50ms": 92.07764399999999,
+              "p99ms": 150.7893006,
               "failed": 0,
-              "requests": 75
+              "requests": 61
             }
           }
         },
@@ -517,164 +309,185 @@
           "k": 2,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.4687309877792481,
-          "rssMb": 206.95703125,
+          "cpuUtilization": 0.3453654876741693,
+          "rssMb": 62.453125,
+          "loadgenBusy": 0.5181791309488619,
           "classes": {
             "small": {
-              "target": 600,
-              "achieved": 600,
-              "p50ms": 51.910525,
-              "p99ms": 111.961675,
+              "target": 400,
+              "p50ms": 58.491620999999995,
+              "p99ms": 100.96366420000003,
               "failed": 0,
-              "requests": 15000
+              "requests": 12000
             },
             "large": {
-              "target": 20,
-              "achieved": 20,
-              "p50ms": 56.521363,
-              "p99ms": 106.984035,
+              "target": 12,
+              "p50ms": 65.632476,
+              "p99ms": 110.79549359999996,
               "failed": 0,
-              "requests": 500
+              "requests": 361
             },
             "batch": {
-              "target": 6,
-              "achieved": 6,
-              "p50ms": 78.988553,
-              "p99ms": 159.150558,
+              "target": 4,
+              "p50ms": 92.86116399999999,
+              "p99ms": 137.767106,
               "failed": 0,
-              "requests": 150
+              "requests": 121
             }
           }
         },
         {
           "k": 4,
+          "pass": true,
+          "reason": "ok",
+          "cpuUtilization": 0.5189860704269242,
+          "rssMb": 99.2109375,
+          "loadgenBusy": 0.6413667977018446,
+          "classes": {
+            "small": {
+              "target": 800,
+              "p50ms": 66.114406,
+              "p99ms": 205.507387,
+              "failed": 0,
+              "requests": 24001
+            },
+            "large": {
+              "target": 24,
+              "p50ms": 72.790806,
+              "p99ms": 223.16010279999995,
+              "failed": 0,
+              "requests": 721
+            },
+            "batch": {
+              "target": 8,
+              "p50ms": 97.438364,
+              "p99ms": 296.94219860000004,
+              "failed": 0,
+              "requests": 241
+            }
+          }
+        },
+        {
+          "k": 8,
           "pass": false,
-          "reason": "small p99 657 ms, large p99 858 ms, batch p99 822 ms",
-          "cpuUtilization": 0.9057428439874146,
-          "rssMb": 291.84765625,
+          "reason": "small p99 2908 ms, large p99 3114 ms, batch p99 3090 ms, 14390 requests not sent in time",
+          "cpuUtilization": 0.7478369296505418,
+          "rssMb": 221.8359375,
+          "loadgenBusy": 0.7989706327580987,
+          "classes": {
+            "small": {
+              "target": 1600,
+              "p50ms": 1437.735615,
+              "p99ms": 2908.0368862,
+              "failed": 0,
+              "requests": 33509
+            },
+            "large": {
+              "target": 48,
+              "p50ms": 1363.654209,
+              "p99ms": 3113.7565176900002,
+              "failed": 0,
+              "requests": 1430
+            },
+            "batch": {
+              "target": 16,
+              "p50ms": 1416.093646,
+              "p99ms": 3089.933229999999,
+              "failed": 0,
+              "requests": 481
+            }
+          }
+        },
+        {
+          "k": 6,
+          "pass": false,
+          "reason": "small p99 1329 ms, large p99 1384 ms, batch p99 1398 ms",
+          "cpuUtilization": 0.6740824771069377,
+          "rssMb": 224,
+          "loadgenBusy": 0.710289089213553,
           "classes": {
             "small": {
               "target": 1200,
-              "achieved": 1199.96,
-              "p50ms": 60.990687,
-              "p99ms": 656.6310060000001,
+              "p50ms": 157.899451,
+              "p99ms": 1328.8659429799977,
               "failed": 0,
-              "requests": 29999
+              "requests": 35999
             },
             "large": {
-              "target": 40,
-              "achieved": 40,
-              "p50ms": 67.31657100000001,
-              "p99ms": 858.115514,
+              "target": 36,
+              "p50ms": 161.29415,
+              "p99ms": 1384.1640458000004,
               "failed": 0,
-              "requests": 1000
+              "requests": 1081
             },
             "batch": {
               "target": 12,
-              "achieved": 12,
-              "p50ms": 83.04874,
-              "p99ms": 821.823116,
+              "p50ms": 206.484118,
+              "p99ms": 1397.9115803999982,
               "failed": 0,
-              "requests": 300
+              "requests": 361
             }
           }
         },
         {
-          "k": 3,
-          "pass": false,
-          "reason": "large p99 544 ms, batch p99 554 ms",
-          "cpuUtilization": 0.7778502968617473,
-          "rssMb": 276.1875,
+          "k": 5,
+          "pass": true,
+          "reason": "ok",
+          "cpuUtilization": 0.573258321612752,
+          "rssMb": 224.046875,
+          "loadgenBusy": 0.6113714464229928,
           "classes": {
             "small": {
-              "target": 900,
-              "achieved": 900,
-              "p50ms": 59.325154,
-              "p99ms": 491.68514400000004,
+              "target": 1000,
+              "p50ms": 64.607716,
+              "p99ms": 391.06712699999986,
               "failed": 0,
-              "requests": 22500
+              "requests": 29973
             },
             "large": {
               "target": 30,
-              "achieved": 30,
-              "p50ms": 65.79649599999999,
-              "p99ms": 544.120375,
+              "p50ms": 70.941406,
+              "p99ms": 444.138834,
               "failed": 0,
-              "requests": 750
+              "requests": 901
             },
             "batch": {
-              "target": 9,
-              "achieved": 9,
-              "p50ms": 82.706784,
-              "p99ms": 554.259073,
+              "target": 10,
+              "p50ms": 97.30300399999999,
+              "p99ms": 468.487962,
               "failed": 0,
-              "requests": 225
+              "requests": 301
             }
           }
         },
         {
-          "k": 2.5,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.5865026607108176,
-          "rssMb": 266.171875,
+          "k": 5.5,
+          "pass": false,
+          "reason": "small p99 656 ms, large p99 914 ms, batch p99 918 ms",
+          "cpuUtilization": 0.60511858001363,
+          "rssMb": 224.08984375,
+          "loadgenBusy": 0.6291432145090682,
           "classes": {
             "small": {
-              "target": 750,
-              "achieved": 749.92,
-              "p50ms": 52.440689,
-              "p99ms": 269.352785,
+              "target": 1100,
+              "p50ms": 70.133276,
+              "p99ms": 656.2800010000001,
               "failed": 0,
-              "requests": 18748
+              "requests": 33001
             },
             "large": {
-              "target": 25,
-              "achieved": 25,
-              "p50ms": 58.882865,
-              "p99ms": 279.85360599999996,
+              "target": 33,
+              "p50ms": 78.103046,
+              "p99ms": 914.4655599000001,
               "failed": 0,
-              "requests": 625
+              "requests": 991
             },
             "batch": {
-              "target": 8,
-              "achieved": 8,
-              "p50ms": 79.239802,
-              "p99ms": 299.033883,
+              "target": 11,
+              "p50ms": 103.065613,
+              "p99ms": 917.7102398999992,
               "failed": 0,
-              "requests": 200
-            }
-          }
-        },
-        {
-          "k": 2.75,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.6525727050557507,
-          "rssMb": 267.69140625,
-          "classes": {
-            "small": {
-              "target": 825,
-              "achieved": 825,
-              "p50ms": 52.637113,
-              "p99ms": 111.485845,
-              "failed": 0,
-              "requests": 20625
-            },
-            "large": {
-              "target": 28,
-              "achieved": 28,
-              "p50ms": 59.550568999999996,
-              "p99ms": 130.993328,
-              "failed": 0,
-              "requests": 700
-            },
-            "batch": {
-              "target": 8,
-              "achieved": 8,
-              "p50ms": 79.000691,
-              "p99ms": 186.668584,
-              "failed": 0,
-              "requests": 200
+              "requests": 331
             }
           }
         }
@@ -682,38 +495,36 @@
     },
     {
       "lang": "go",
-      "k": 5.5,
+      "k": 5,
       "steps": [
         {
           "k": 1,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.18987443788370548,
-          "rssMb": 53.375,
+          "cpuUtilization": 0.220738266507532,
+          "rssMb": 50.453125,
+          "loadgenBusy": 0.22538860103626943,
           "classes": {
             "small": {
-              "target": 300,
-              "achieved": 300,
-              "p50ms": 51.886035,
-              "p99ms": 77.473326,
+              "target": 200,
+              "p50ms": 49.160847000000004,
+              "p99ms": 74.155965,
               "failed": 0,
-              "requests": 7500
+              "requests": 6001
             },
             "large": {
-              "target": 10,
-              "achieved": 10,
-              "p50ms": 61.586722,
-              "p99ms": 85.202066,
+              "target": 6,
+              "p50ms": 57.527707,
+              "p99ms": 86.13834879999996,
               "failed": 0,
-              "requests": 250
+              "requests": 181
             },
             "batch": {
-              "target": 3,
-              "achieved": 3,
-              "p50ms": 78.00582200000001,
-              "p99ms": 96.17374500000001,
+              "target": 2,
+              "p50ms": 77.240375,
+              "p99ms": 98.978882,
               "failed": 0,
-              "requests": 75
+              "requests": 61
             }
           }
         },
@@ -721,32 +532,30 @@
           "k": 2,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.21782618632577957,
-          "rssMb": 94.07421875,
+          "cpuUtilization": 0.3739846349610307,
+          "rssMb": 84.04296875,
+          "loadgenBusy": 0.37783455764931334,
           "classes": {
             "small": {
-              "target": 600,
-              "achieved": 600,
-              "p50ms": 50.715918,
-              "p99ms": 94.945419,
+              "target": 400,
+              "p50ms": 51.541947,
+              "p99ms": 83.67082500000001,
               "failed": 0,
-              "requests": 15000
+              "requests": 12001
             },
             "large": {
-              "target": 20,
-              "achieved": 20,
-              "p50ms": 57.241875,
-              "p99ms": 108.62849700000001,
+              "target": 12,
+              "p50ms": 57.528016,
+              "p99ms": 100.47433399999998,
               "failed": 0,
-              "requests": 500
+              "requests": 361
             },
             "batch": {
-              "target": 6,
-              "achieved": 6,
-              "p50ms": 74.203264,
-              "p99ms": 139.713002,
+              "target": 4,
+              "p50ms": 78.126646,
+              "p99ms": 116.22879099999999,
               "failed": 0,
-              "requests": 150
+              "requests": 121
             }
           }
         },
@@ -754,98 +563,92 @@
           "k": 4,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.4210499563119705,
-          "rssMb": 131.47265625,
+          "cpuUtilization": 0.5980636950622291,
+          "rssMb": 125.95703125,
+          "loadgenBusy": 0.5626758361988121,
           "classes": {
             "small": {
-              "target": 1200,
-              "achieved": 1199.96,
-              "p50ms": 53.396567,
-              "p99ms": 313.49394600000005,
+              "target": 800,
+              "p50ms": 59.613386,
+              "p99ms": 249.026255,
               "failed": 0,
-              "requests": 29999
+              "requests": 24001
             },
             "large": {
-              "target": 40,
-              "achieved": 40,
-              "p50ms": 59.660526,
-              "p99ms": 314.707021,
+              "target": 24,
+              "p50ms": 66.30548599999999,
+              "p99ms": 257.23254079999987,
               "failed": 0,
-              "requests": 1000
+              "requests": 721
             },
             "batch": {
-              "target": 12,
-              "achieved": 12,
-              "p50ms": 74.9653,
-              "p99ms": 346.297231,
+              "target": 8,
+              "p50ms": 83.68613500000001,
+              "p99ms": 443.96667579999985,
               "failed": 0,
-              "requests": 300
+              "requests": 241
             }
           }
         },
         {
           "k": 8,
           "pass": false,
-          "reason": "small p99 4417 ms, small 2015.1/2400 req/s, large p99 1036 ms, batch p99 1059 ms",
-          "cpuUtilization": 0.8038570283882784,
-          "rssMb": 192.125,
+          "reason": "small p99 2806 ms, large p99 2801 ms, batch p99 2749 ms, 18061 requests not sent in time",
+          "cpuUtilization": 0.8329697790361298,
+          "rssMb": 222.94140625,
+          "loadgenBusy": 0.6879256965944273,
           "classes": {
             "small": {
-              "target": 2400,
-              "achieved": 2015.08,
-              "p50ms": 2890.579956,
-              "p99ms": 4416.625807,
+              "target": 1600,
+              "p50ms": 1818.9729120000002,
+              "p99ms": 2805.5003518000003,
               "failed": 0,
-              "requests": 50377
+              "requests": 29037
             },
             "large": {
-              "target": 80,
-              "achieved": 80,
-              "p50ms": 472.88869300000005,
-              "p99ms": 1035.8620970000002,
+              "target": 48,
+              "p50ms": 1798.214633,
+              "p99ms": 2800.763789,
               "failed": 0,
-              "requests": 2000
+              "requests": 1441
             },
             "batch": {
-              "target": 24,
-              "achieved": 24,
-              "p50ms": 495.186774,
-              "p99ms": 1059.329452,
+              "target": 16,
+              "p50ms": 1812.521292,
+              "p99ms": 2749.3094738,
               "failed": 0,
-              "requests": 600
+              "requests": 481
             }
           }
         },
         {
           "k": 6,
           "pass": false,
-          "reason": "small p99 649 ms, large p99 661 ms, batch p99 694 ms",
-          "cpuUtilization": 0.7083548075062875,
-          "rssMb": 186.06640625,
+          "reason": "small p99 1957 ms, large p99 1957 ms, batch p99 1976 ms, 738 requests not sent in time",
+          "cpuUtilization": 0.8134879243423078,
+          "rssMb": 211.16796875,
+          "loadgenBusy": 0.6894835096453018,
           "classes": {
             "small": {
-              "target": 1800,
-              "achieved": 1799.84,
-              "p50ms": 70.209774,
-              "p99ms": 649.1438019999999,
+              "target": 1200,
+              "p50ms": 640.6492965,
+              "p99ms": 1957.1525549999997,
               "failed": 0,
-              "requests": 44996
+              "requests": 35188
             },
             "large": {
-              "target": 60,
-              "achieved": 60,
-              "p50ms": 75.408751,
-              "p99ms": 660.6661270000001,
+              "target": 36,
+              "p50ms": 670.33131,
+              "p99ms": 1957.1734958000002,
               "failed": 0,
-              "requests": 1500
+              "requests": 1081
             },
             "batch": {
-              "target": 18,
-              "achieved": 18,
-              "p50ms": 89.677479,
-              "p99ms": 693.608773,
+              "target": 12,
+              "p50ms": 714.9474779999999,
+              "p99ms": 1975.7697465999997,
               "failed": 0,
-              "requests": 450
+              "requests": 361
             }
           }
         },
@@ -853,65 +656,253 @@
           "k": 5,
           "pass": true,
           "reason": "ok",
-          "cpuUtilization": 0.5319653082866233,
-          "rssMb": 133.80859375,
+          "cpuUtilization": 0.7291167310327645,
+          "rssMb": 157.5078125,
+          "loadgenBusy": 0.627906976744186,
           "classes": {
             "small": {
-              "target": 1500,
-              "achieved": 1499.96,
-              "p50ms": 55.345215,
-              "p99ms": 210.737528,
+              "target": 1000,
+              "p50ms": 85.259705,
+              "p99ms": 336.4064663999997,
               "failed": 0,
-              "requests": 37499
+              "requests": 30002
             },
             "large": {
-              "target": 50,
-              "achieved": 50,
-              "p50ms": 58.551199999999994,
-              "p99ms": 212.132689,
+              "target": 30,
+              "p50ms": 90.349974,
+              "p99ms": 364.887788,
               "failed": 0,
-              "requests": 1250
+              "requests": 901
             },
             "batch": {
-              "target": 15,
-              "achieved": 15,
-              "p50ms": 79.89889699999999,
-              "p99ms": 246.898453,
+              "target": 10,
+              "p50ms": 114.522204,
+              "p99ms": 432.602684,
               "failed": 0,
-              "requests": 375
+              "requests": 301
             }
           }
         },
         {
           "k": 5.5,
-          "pass": true,
-          "reason": "ok",
-          "cpuUtilization": 0.6199456882255389,
-          "rssMb": 183.47265625,
+          "pass": false,
+          "reason": "small p99 1827 ms, large p99 1910 ms, batch p99 1887 ms, 136 requests not sent in time",
+          "cpuUtilization": 0.7865539472460714,
+          "rssMb": 167.3984375,
+          "loadgenBusy": 0.6835286859962986,
           "classes": {
             "small": {
-              "target": 1650,
-              "achieved": 1649.96,
-              "p50ms": 61.992352000000004,
-              "p99ms": 409.73023400000005,
+              "target": 1100,
+              "p50ms": 264.7262395,
+              "p99ms": 1827.0387024999986,
               "failed": 0,
-              "requests": 41249
+              "requests": 32866
             },
             "large": {
-              "target": 55,
-              "achieved": 55,
-              "p50ms": 66.254041,
-              "p99ms": 410.280857,
+              "target": 33,
+              "p50ms": 273.440654,
+              "p99ms": 1910.271593,
               "failed": 0,
-              "requests": 1375
+              "requests": 991
             },
             "batch": {
-              "target": 17,
-              "achieved": 17,
-              "p50ms": 83.318799,
-              "p99ms": 452.02558999999997,
+              "target": 11,
+              "p50ms": 305.06321099999997,
+              "p99ms": 1886.9819883,
               "failed": 0,
-              "requests": 425
+              "requests": 331
+            }
+          }
+        }
+      ]
+    },
+    {
+      "lang": "ts",
+      "k": 3,
+      "steps": [
+        {
+          "k": 1,
+          "pass": true,
+          "reason": "ok",
+          "cpuUtilization": 0.46004374139421694,
+          "rssMb": 183.0234375,
+          "loadgenBusy": 0.352129574085183,
+          "classes": {
+            "small": {
+              "target": 200,
+              "p50ms": 58.726497,
+              "p99ms": 110.54728300000001,
+              "failed": 0,
+              "requests": 6001
+            },
+            "large": {
+              "target": 6,
+              "p50ms": 70.337806,
+              "p99ms": 127.26193399999997,
+              "failed": 0,
+              "requests": 181
+            },
+            "batch": {
+              "target": 2,
+              "p50ms": 102.654184,
+              "p99ms": 159.2028446,
+              "failed": 0,
+              "requests": 61
+            }
+          }
+        },
+        {
+          "k": 2,
+          "pass": true,
+          "reason": "ok",
+          "cpuUtilization": 0.6829518292875407,
+          "rssMb": 194.34375,
+          "loadgenBusy": 0.484295542925516,
+          "classes": {
+            "small": {
+              "target": 400,
+              "p50ms": 72.318156,
+              "p99ms": 173.68200000000002,
+              "failed": 0,
+              "requests": 12001
+            },
+            "large": {
+              "target": 12,
+              "p50ms": 83.284245,
+              "p99ms": 206.05727559999966,
+              "failed": 0,
+              "requests": 361
+            },
+            "batch": {
+              "target": 4,
+              "p50ms": 127.45760299999999,
+              "p99ms": 226.52343439999993,
+              "failed": 0,
+              "requests": 121
+            }
+          }
+        },
+        {
+          "k": 4,
+          "pass": false,
+          "reason": "small p99 3874 ms, large p99 9557 ms, batch p99 9497 ms, 3216 requests not sent in time",
+          "cpuUtilization": 0.9047238133202502,
+          "rssMb": 571.578125,
+          "loadgenBusy": 0.5393700787401575,
+          "classes": {
+            "small": {
+              "target": 800,
+              "p50ms": 2822.865922,
+              "p99ms": 3873.5224979999984,
+              "failed": 0,
+              "requests": 20846
+            },
+            "large": {
+              "target": 24,
+              "p50ms": 2861.1586445,
+              "p99ms": 9557.4785057,
+              "failed": 0,
+              "requests": 672
+            },
+            "batch": {
+              "target": 8,
+              "p50ms": 2943.239615,
+              "p99ms": 9496.73698652,
+              "failed": 0,
+              "requests": 229
+            }
+          }
+        },
+        {
+          "k": 3,
+          "pass": true,
+          "reason": "ok",
+          "cpuUtilization": 0.8572046079779918,
+          "rssMb": 427.16015625,
+          "loadgenBusy": 0.486050836949783,
+          "classes": {
+            "small": {
+              "target": 600,
+              "p50ms": 106.603363,
+              "p99ms": 293.298633,
+              "failed": 0,
+              "requests": 18001
+            },
+            "large": {
+              "target": 18,
+              "p50ms": 115.139803,
+              "p99ms": 313.74856140000054,
+              "failed": 0,
+              "requests": 541
+            },
+            "batch": {
+              "target": 6,
+              "p50ms": 144.910911,
+              "p99ms": 336.82278199999996,
+              "failed": 0,
+              "requests": 181
+            }
+          }
+        },
+        {
+          "k": 3.5,
+          "pass": false,
+          "reason": "small p99 1865 ms, large p99 1895 ms, batch p99 1908 ms",
+          "cpuUtilization": 0.9112913011244286,
+          "rssMb": 489.921875,
+          "loadgenBusy": 0.5293575161389487,
+          "classes": {
+            "small": {
+              "target": 700,
+              "p50ms": 918.221036,
+              "p99ms": 1864.937258,
+              "failed": 0,
+              "requests": 21001
+            },
+            "large": {
+              "target": 21,
+              "p50ms": 929.166884,
+              "p99ms": 1895.3478092999999,
+              "failed": 0,
+              "requests": 631
+            },
+            "batch": {
+              "target": 7,
+              "p50ms": 975.0249120000001,
+              "p99ms": 1908.2980422,
+              "failed": 0,
+              "requests": 211
+            }
+          }
+        },
+        {
+          "k": 3.25,
+          "pass": false,
+          "reason": "small p99 581 ms, large p99 594 ms, batch p99 632 ms",
+          "cpuUtilization": 0.9023784723299916,
+          "rssMb": 455.92578125,
+          "loadgenBusy": 0.5139232673267327,
+          "classes": {
+            "small": {
+              "target": 650,
+              "p50ms": 209.102847,
+              "p99ms": 581.310125,
+              "failed": 0,
+              "requests": 19501
+            },
+            "large": {
+              "target": 20,
+              "p50ms": 229.341456,
+              "p99ms": 593.9733739999999,
+              "failed": 0,
+              "requests": 601
+            },
+            "batch": {
+              "target": 7,
+              "p50ms": 270.203694,
+              "p99ms": 631.9485121,
+              "failed": 0,
+              "requests": 211
             }
           }
         }

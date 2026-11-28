@@ -4,19 +4,21 @@
   "type": "module",
   "scripts": {
     "payloads": "node payloads.ts",
-    "parity": "node parity.ts",
+    "parity": "bash parity.sh",
+    "s3check": "node s3check.ts",
     "fair": "bash fair.sh",
+    "fair:all": "bash fair-all.sh",
     "aggregate": "node aggregate.ts",
     "chart": "node chart.ts",
     "profile": "bash profile.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1169.0",
+    "@aws-sdk/client-s3": "^3.1179.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "typescript": "^7.0.2"
   }

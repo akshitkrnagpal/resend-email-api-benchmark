@@ -1,0 +1,62 @@
+{
+  "LABEL": "fair/prodlike",
+  "LANGS": [
+    "ts",
+    "ts-bun",
+    "go",
+    "rust"
+  ],
+  "REPS": 10,
+  "SEED": 13,
+  "WARMUP": 15,
+  "DURATION": 150,
+  "MIX": [
+    {
+      "payload": "small",
+      "rate": 200
+    },
+    {
+      "payload": "large",
+      "rate": 6
+    },
+    {
+      "payload": "batch",
+      "rate": 2
+    }
+  ],
+  "BURSTS": [
+    {
+      "payload": "large",
+      "rate": 40,
+      "seconds": 15,
+      "every": 50
+    }
+  ],
+  "DEPS": "proxy",
+  "LAT": {
+    "s3": [
+      40,
+      20
+    ],
+    "pg": [
+      2,
+      1
+    ],
+    "redis": [
+      1,
+      0
+    ]
+  },
+  "MEMORY": "2g",
+  "S3_INTEGRITY": "off",
+  "LOAD": {
+    "idemEvery": 10,
+    "replayEvery": 5
+  },
+  "PIN": {
+    "server": "3",
+    "loadgen": "2",
+    "deps": "0-1"
+  },
+  "cpu": "cores 3"
+}

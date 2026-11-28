@@ -55,7 +55,13 @@ const coercion = [300, -1, 1.9, -1.5, '42', ' 7 ', '', 'abc', null, true, false,
   9007199254740993, 1.7976931348623157e308, '1_000', '  ', [5], { a: 1 }, 'NaN', '+12', '1e', 'inf',
   [], [[7]], ['9'], [null], [true], [1, 2], [{}], [' 3 '], [[]], [300]];
 
+// Every body the load generator sends (see payloads.ts), so the benchmark itself is covered.
+const pool = (f: string) => JSON.parse(payload(f)) as string[];
+
 const fixtures: Fixture[] = [
+  ...pool('small.pool.json').map((body, i): Fixture => ({ name: `pool small ${i}`, body })),
+  ...pool('large.pool.json').map((body, i): Fixture => ({ name: `pool large ${i}`, body })),
+  ...pool('batch.pool.json').map((body, i): Fixture => ({ name: `pool batch ${i}`, path: '/emails/batch', body })),
   { name: 'payload small', body: payload('small.json') },
   { name: 'payload large (Buffer + wrapped base64)', body: payload('large.json') },
   { name: 'payload batch (50)', path: '/emails/batch', body: payload('batch.json') },

@@ -262,6 +262,7 @@ func main() {
 		s3Bucket:    env("S3_BUCKET", "emails"),
 		s3AccessKey: env("S3_ACCESS_KEY", "bench"),
 		s3SecretKey: env("S3_SECRET_KEY", "benchsecret"),
+		s3Integrity: env("S3_INTEGRITY", "sdk"),
 		pgPoolSize:  int32(poolSize),
 		rateLimit:   limit,
 	}

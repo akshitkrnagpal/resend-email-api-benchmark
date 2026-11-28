@@ -238,6 +238,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         s3_bucket: env("S3_BUCKET", "emails"),
         s3_access_key: env("S3_ACCESS_KEY", "bench"),
         s3_secret_key: env("S3_SECRET_KEY", "benchsecret"),
+        s3_unsigned: env("S3_INTEGRITY", "sdk") == "off",
         rate_limit: env("RATE_LIMIT", "1000000000").parse()?,
     };
     let app = Arc::new(App {

@@ -1,0 +1,47 @@
+{
+  "LABEL": "fair/inflight",
+  "LANGS": [
+    "ts",
+    "ts-bun",
+    "go",
+    "rust"
+  ],
+  "REPS": 3,
+  "SEED": 15,
+  "WARMUP": 10,
+  "DURATION": 90,
+  "MIX": [
+    {
+      "payload": "large",
+      "rate": 40
+    }
+  ],
+  "BURSTS": [],
+  "DEPS": "proxy",
+  "LAT": {
+    "s3": [
+      2000,
+      0
+    ],
+    "pg": [
+      0,
+      1
+    ],
+    "redis": [
+      0,
+      0
+    ]
+  },
+  "MEMORY": "2g",
+  "S3_INTEGRITY": "off",
+  "LOAD": {
+    "idemEvery": 10,
+    "replayEvery": 5
+  },
+  "PIN": {
+    "server": "3",
+    "loadgen": "2",
+    "deps": "0-1"
+  },
+  "cpu": "cores 3"
+}

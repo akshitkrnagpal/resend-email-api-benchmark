@@ -2,7 +2,7 @@
 
 A cut-down version of the flow Resend describes in "Migrating our Email API to Go".
 The TypeScript server is the **reference**: Go and Rust must match it byte for byte
-(responses, DB rows, S3 objects). `parity/` checks this.
+(responses, DB rows, S3 objects). [`bench/parity.ts`](bench/parity.ts) checks this.
 
 ## Endpoints
 

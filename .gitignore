@@ -3,3 +3,5 @@ target/
 bench/payloads/
 .DS_Store
 *.test
+results/ci-smoke/
+results/smoke/
