@@ -1,15 +1,15 @@
-# Shared dependencies. Servers are started separately by bench/run.ts (one at a time,
-# each pinned to 1 CPU / 2 GB like a single ECS task).
+# Shared dependencies. Servers are started separately by bench/scenario.ts (one at a time, each
+# on its own core with 2 GB, like a single 1-vCPU task). Images are pinned by tag and digest.
 name: mailbench
 
 services:
   redis:
-    image: redis:8.2-alpine
+    image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports: ["127.0.0.1:56379:6379"]
 
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19.0-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     environment:
       POSTGRES_USER: bench
       POSTGRES_PASSWORD: bench
@@ -24,7 +24,7 @@ services:
       retries: 30
 
   s3:
-    image: versity/versitygw:latest
+    image: versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5
     environment:
       ROOT_ACCESS_KEY: bench
       ROOT_SECRET_KEY: benchsecret

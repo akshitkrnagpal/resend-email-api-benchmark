@@ -32,6 +32,9 @@ export interface Config {
   s3Bucket: string;
   s3AccessKey: string;
   s3SecretKey: string;
+  // 'sdk': the AWS SDK's defaults (SHA-256 payload signature + CRC32 checksum over plain HTTP).
+  // 'off': unsigned payload and no checksum, which is what Bun's S3 client always sends.
+  s3Integrity: 'sdk' | 'off';
   rateLimit: number;
 }
 
@@ -45,6 +48,7 @@ export function configFromEnv(env: Record<string, string | undefined>): Config {
     s3Bucket: env.S3_BUCKET ?? 'emails',
     s3AccessKey: env.S3_ACCESS_KEY ?? 'bench',
     s3SecretKey: env.S3_SECRET_KEY ?? 'benchsecret',
+    s3Integrity: env.S3_INTEGRITY === 'off' ? 'off' : 'sdk',
     rateLimit: Number(env.RATE_LIMIT ?? '1000000000'),
   };
 }

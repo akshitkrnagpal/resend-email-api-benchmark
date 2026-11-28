@@ -1,0 +1,34 @@
+{
+  "LABEL": "fair/main-small",
+  "LANGS": [
+    "ts",
+    "ts-bun",
+    "go",
+    "rust"
+  ],
+  "REPS": 10,
+  "SEED": 11,
+  "WARMUP": 10,
+  "DURATION": 60,
+  "MIX": [
+    {
+      "payload": "small",
+      "rate": 500
+    }
+  ],
+  "BURSTS": [],
+  "DEPS": "direct",
+  "LAT": null,
+  "MEMORY": "2g",
+  "S3_INTEGRITY": "off",
+  "LOAD": {
+    "idemEvery": 10,
+    "replayEvery": 5
+  },
+  "PIN": {
+    "server": "3",
+    "loadgen": "2",
+    "deps": "0-1"
+  },
+  "cpu": "cores 3"
+}

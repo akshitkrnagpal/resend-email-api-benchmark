@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
+use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region, RequestChecksumCalculation};
 use aws_sdk_s3::primitives::ByteStream;
 use deadpool_postgres::{Pool, PoolConfig, Runtime};
 use redis::aio::ConnectionManager;
@@ -32,6 +32,9 @@ pub struct Config {
     pub s3_bucket: String,
     pub s3_access_key: String,
     pub s3_secret_key: String,
+    /// false: the AWS SDK defaults (SHA-256 payload signature + CRC32 checksum over plain HTTP).
+    /// true: unsigned payload and no checksum, which is what Bun's S3 client always sends.
+    pub s3_unsigned: bool,
     pub rate_limit: i64,
 }
 
@@ -49,6 +52,7 @@ fn unix_secs() -> u64 {
 pub struct RealDeps {
     rate_limit: i64,
     bucket: String,
+    s3_unsigned: bool,
     redis: ConnectionManager,
     pg: Pool,
     s3: aws_sdk_s3::Client,
@@ -78,16 +82,20 @@ impl Deps {
         pg_cfg.pool = Some(PoolConfig::new(cfg.pg_pool_size));
         let pg = pg_cfg.create_pool(Some(Runtime::Tokio1), NoTls)?;
 
-        let s3_cfg = aws_sdk_s3::Config::builder()
+        let mut s3_cfg = aws_sdk_s3::Config::builder()
             .behavior_version(BehaviorVersion::latest())
             .endpoint_url(&cfg.s3_endpoint)
             .region(Region::new("us-east-1"))
             .credentials_provider(Credentials::new(&cfg.s3_access_key, &cfg.s3_secret_key, None, None, "static"))
-            .force_path_style(true)
-            .build();
+            .force_path_style(true);
+        if cfg.s3_unsigned {
+            s3_cfg = s3_cfg.request_checksum_calculation(RequestChecksumCalculation::WhenRequired);
+        }
+        let s3_cfg = s3_cfg.build();
         Ok(Deps::Real(RealDeps {
             rate_limit: cfg.rate_limit,
             bucket: cfg.s3_bucket.clone(),
+            s3_unsigned: cfg.s3_unsigned,
             redis,
             pg,
             s3: aws_sdk_s3::Client::from_conf(s3_cfg),
@@ -155,15 +163,18 @@ impl Deps {
 
     pub async fn put_object(&self, key: &str, body: Vec<u8>) -> DepResult<()> {
         let Deps::Real(d) = self else { return Ok(()) };
-        let send = d
+        let put = d
             .s3
             .put_object()
             .bucket(&d.bucket)
             .key(key)
             .content_type("message/rfc822")
-            .body(ByteStream::from(body))
-            .send();
-        tokio::time::timeout(S3_TIMEOUT, send).await??;
+            .body(ByteStream::from(body));
+        if d.s3_unsigned {
+            tokio::time::timeout(S3_TIMEOUT, put.customize().disable_payload_signing().send()).await??;
+        } else {
+            tokio::time::timeout(S3_TIMEOUT, put.send()).await??;
+        }
         Ok(())
     }
 

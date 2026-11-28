@@ -1,184 +1,770 @@
+######## pass: 3 repeats — 2026-11-28 16:39:58
+ Container mailbench-redis-1 Running 
+ Container mailbench-postgres-1 Running 
+ Container mailbench-s3-1 Running 
+ Container mailbench-redis-1 Waiting 
+ Container mailbench-postgres-1 Waiting 
+ Container mailbench-s3-1 Waiting 
+ Container mailbench-s3-1 Healthy 
+ Container mailbench-redis-1 Healthy 
+ Container mailbench-postgres-1 Healthy 
 
-##### capacity — 13:22:39
-config {"LABEL":"v3/capacity","STEP":25,"SLO_P99_MS":500,"BISECT":3,"K_MAX":16,"MIX":{"small":300,"large":10,"batch":3},"LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"LANGS":["ts","ts-bun","go","rust"],"SEED":"7","cpus":1,"memory":"2g"}
-order: rust ts-bun ts go
-  rust    k= 1.000 PASS cpu  16% rss 57 MB  small p99 93 | large p99 95 | batch p99 124
-  rust    k= 2.000 PASS cpu  18% rss 68 MB  small p99 110 | large p99 108 | batch p99 125
-  rust    k= 4.000 FAIL cpu  41% rss 154 MB  small p99 1124 | large p99 1467 | batch p99 1490  <- small p99 1124 ms, large p99 1467 ms, batch p99 1490 ms
-  rust    k= 3.000 PASS cpu  35% rss 152 MB  small p99 319 | large p99 329 | batch p99 358
-  rust    k= 3.500 PASS cpu  34% rss 159 MB  small p99 397 | large p99 468 | batch p99 466
-  rust    k= 3.750 PASS cpu  33% rss 159 MB  small p99 125 | large p99 142 | batch p99 203
-rust    capacity k=3.750  (~1174 req/s of the mix within p99 <= 500 ms, 0 errors)
-  ts-bun  k= 1.000 PASS cpu  17% rss 59 MB  small p99 83 | large p99 98 | batch p99 158
-  ts-bun  k= 2.000 PASS cpu  17% rss 52 MB  small p99 151 | large p99 166 | batch p99 168
-  ts-bun  k= 4.000 PASS cpu  30% rss 59 MB  small p99 271 | large p99 276 | batch p99 310
-  ts-bun  k= 8.000 FAIL cpu  67% rss 71 MB  small p99 573 | large p99 584 | batch p99 608  <- small p99 573 ms, large p99 584 ms, batch p99 608 ms
-  ts-bun  k= 6.000 FAIL cpu  51% rss 59 MB  small p99 629 | large p99 696 | batch p99 723  <- small p99 629 ms, large p99 696 ms, batch p99 723 ms
-  ts-bun  k= 5.000 FAIL cpu  42% rss 45 MB  small p99 1077 | large p99 1078 | batch p99 1101  <- small p99 1077 ms, large p99 1078 ms, batch p99 1101 ms
-  ts-bun  k= 4.500 PASS cpu  39% rss 60 MB  small p99 376 | large p99 462 | batch p99 446
-ts-bun  capacity k=4.500  (~1409 req/s of the mix within p99 <= 500 ms, 0 errors)
-  ts      k= 1.000 PASS cpu  40% rss 189 MB  small p99 118 | large p99 148 | batch p99 161
-  ts      k= 2.000 PASS cpu  47% rss 207 MB  small p99 112 | large p99 107 | batch p99 159
-  ts      k= 4.000 FAIL cpu  91% rss 292 MB  small p99 657 | large p99 858 | batch p99 822  <- small p99 657 ms, large p99 858 ms, batch p99 822 ms
-  ts      k= 3.000 FAIL cpu  78% rss 276 MB  small p99 492 | large p99 544 | batch p99 554  <- large p99 544 ms, batch p99 554 ms
-  ts      k= 2.500 PASS cpu  59% rss 266 MB  small p99 269 | large p99 280 | batch p99 299
-  ts      k= 2.750 PASS cpu  65% rss 268 MB  small p99 111 | large p99 131 | batch p99 187
-ts      capacity k=2.750  (~861 req/s of the mix within p99 <= 500 ms, 0 errors)
-  go      k= 1.000 PASS cpu  19% rss 53 MB  small p99 77 | large p99 85 | batch p99 96
-  go      k= 2.000 PASS cpu  22% rss 94 MB  small p99 95 | large p99 109 | batch p99 140
-  go      k= 4.000 PASS cpu  42% rss 131 MB  small p99 313 | large p99 315 | batch p99 346
-  go      k= 8.000 FAIL cpu  80% rss 192 MB  small p99 4417 | large p99 1036 | batch p99 1059  <- small p99 4417 ms, small 2015.1/2400 req/s, large p99 1036 ms, batch p99 1059 ms
-  go      k= 6.000 FAIL cpu  71% rss 186 MB  small p99 649 | large p99 661 | batch p99 694  <- small p99 649 ms, large p99 661 ms, batch p99 694 ms
-  go      k= 5.000 PASS cpu  53% rss 134 MB  small p99 211 | large p99 212 | batch p99 247
-  go      k= 5.500 PASS cpu  62% rss 183 MB  small p99 410 | large p99 410 | batch p99 452
-go      capacity k=5.500  (~1722 req/s of the mix within p99 <= 500 ms, 0 errors)
-wrote results/v3/capacity/summary.json
+##### main small at 500 req/s — 16:39:59
+config {"LABEL":"fair/main-small","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"small","rate":500}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  39%  0.803 ms/req  rss 72/75 MB (cgroup 67)  fail 0 drop 0  || small p50 3.4 p99 18
+  rust    cpu  31%  0.634 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 3.2 p99 18
+  ts-bun  cpu  28%  0.576 ms/req  rss 57/62 MB (cgroup 25)  fail 0 drop 0  || small p50 2.3 p99 12
+  ts      cpu  57%  1.187 ms/req  rss 162/164 MB (cgroup 116)  fail 0 drop 0  || small p50 4.4 p99 55
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  31%  0.635 ms/req  rss 57/63 MB (cgroup 26)  fail 0 drop 0  || small p50 3.1 p99 15
+  rust    cpu  29%  0.588 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 2.5 p99 14
+  ts      cpu  53%  1.073 ms/req  rss 164/168 MB (cgroup 119)  fail 0 drop 0  || small p50 2.5 p99 45
+  go      cpu  35%  0.723 ms/req  rss 72/75 MB (cgroup 68)  fail 0 drop 0  || small p50 2.4 p99 13
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  30%  0.628 ms/req  rss 58/63 MB (cgroup 26)  fail 0 drop 0  || small p50 3.1 p99 19
+  rust    cpu  32%  0.668 ms/req  rss 40/40 MB (cgroup 38)  fail 0 drop 0  || small p50 4.6 p99 44
+  go      cpu  40%  0.837 ms/req  rss 72/76 MB (cgroup 68)  fail 0 drop 0  || small p50 5.0 p99 29
+  ts      cpu  60%  1.244 ms/req  rss 163/165 MB (cgroup 118)  fail 0 drop 0  || small p50 5.2 p99 57
+done: results/fair/main-small
 
-##### main r1 — 13:37:21
+##### main large at 40 req/s — 16:55:27
+config {"LABEL":"fair/main-large","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  26%  6.512 ms/req  rss 24/28 MB (cgroup 17)  fail 0 drop 0  || large p50 11.6 p99 34
+  rust    cpu  20%  5.052 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 27
+  ts-bun  cpu  28%  7.239 ms/req  rss 99/113 MB (cgroup 73)  fail 0 drop 0  || large p50 13.3 p99 35
+  ts      cpu  46%  11.582 ms/req  rss 214/225 MB (cgroup 173)  fail 0 drop 0  || large p50 15.7 p99 60
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  29%  7.414 ms/req  rss 99/113 MB (cgroup 73)  fail 0 drop 0  || large p50 14.4 p99 55
+  rust    cpu  20%  5.174 ms/req  rss 11/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.4 p99 33
+  ts      cpu  40%  10.134 ms/req  rss 188/197 MB (cgroup 145)  fail 0 drop 0  || large p50 12.4 p99 40
+  go      cpu  26%  6.576 ms/req  rss 24/27 MB (cgroup 16)  fail 0 drop 0  || large p50 11.4 p99 26
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  28%  7.242 ms/req  rss 100/110 MB (cgroup 70)  fail 0 drop 0  || large p50 13.3 p99 36
+  rust    cpu  21%  5.340 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 12.2 p99 37
+  go      cpu  27%  6.966 ms/req  rss 24/28 MB (cgroup 16)  fail 0 drop 0  || large p50 13.6 p99 43
+  ts      cpu  45%  11.406 ms/req  rss 198/208 MB (cgroup 156)  fail 0 drop 0  || large p50 14.8 p99 60
+done: results/fair/main-large
 
-=== mode=real scenario=small ===
-order #1: rust ts go ts-bun
-[max #1]   rust     rps=  7260 p50=28.2ms p95=39.2ms p99=284.7ms cpu/req=0.083ms cpu=56% peakRSS=30MB cg=35MB thr=2 throttled=0ms
-[max #1]   ts       rps=  3296 p50=68.0ms p95=106.3ms p99=291.8ms cpu/req=0.287ms cpu=90% peakRSS=208MB cg=252MB thr=11 throttled=2753ms
-[max #1]   go       rps=  6133 p50=33.0ms p95=64.9ms p99=288.9ms cpu/req=0.126ms cpu=73% peakRSS=81MB cg=77MB thr=6 throttled=0ms
-[max #1]   ts-bun   rps=  7270 p50=28.5ms p95=43.6ms p99=285.8ms cpu/req=0.092ms cpu=63% peakRSS=69MB cg=123MB thr=6 throttled=0ms
-fixed rate = 785 req/s
-order #1: ts-bun rust go ts
-[fixed #1] ts-bun   rps=   785 p50=1.7ms p95=3.3ms p99=23.0ms cpu/req=0.119ms cpu=9% peakRSS=60MB cg=33MB thr=6 throttled=0ms
-[fixed #1] rust     rps=   785 p50=1.6ms p95=3.2ms p99=14.3ms cpu/req=0.115ms cpu=9% peakRSS=23MB cg=32MB thr=2 throttled=0ms
-[fixed #1] go       rps=   785 p50=1.7ms p95=7.4ms p99=86.0ms cpu/req=0.198ms cpu=15% peakRSS=54MB cg=60MB thr=6 throttled=0ms
-[fixed #1] ts       rps=   784 p50=1.9ms p95=4.7ms p99=58.0ms cpu/req=0.438ms cpu=34% peakRSS=169MB cg=214MB thr=11 throttled=0ms
+##### main batch at 16 req/s — 17:10:37
+config {"LABEL":"fair/main-batch","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"batch","rate":16}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  22%  14.077 ms/req  rss 29/33 MB (cgroup 22)  fail 0 drop 0  || batch p50 19.5 p99 41
+  rust    cpu  13%  8.275 ms/req  rss 25/26 MB (cgroup 20)  fail 0 drop 0  || batch p50 17.6 p99 44
+  ts-bun  cpu  13%  8.156 ms/req  rss 65/77 MB (cgroup 37)  fail 0 drop 0  || batch p50 16.6 p99 41
+  ts      cpu  41%  25.886 ms/req  rss 163/171 MB (cgroup 120)  fail 0 drop 0  || batch p50 30.6 p99 102
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  13%  8.321 ms/req  rss 66/76 MB (cgroup 36)  fail 0 drop 0  || batch p50 18.7 p99 49
+  rust    cpu  13%  8.582 ms/req  rss 25/26 MB (cgroup 20)  fail 0 drop 0  || batch p50 18.9 p99 51
+  ts      cpu  41%  26.015 ms/req  rss 159/161 MB (cgroup 109)  fail 0 drop 0  || batch p50 33.2 p99 102
+  go      cpu  23%  14.348 ms/req  rss 28/33 MB (cgroup 22)  fail 0 drop 0  || batch p50 19.7 p99 50
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  13%  8.153 ms/req  rss 65/76 MB (cgroup 36)  fail 0 drop 0  || batch p50 16.4 p99 46
+  rust    cpu  12%  7.452 ms/req  rss 25/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 14.8 p99 31
+  go      cpu  20%  12.450 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 15.0 p99 34
+  ts      cpu  37%  23.826 ms/req  rss 159/162 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.1 p99 87
+done: results/fair/main-batch
 
-=== mode=real scenario=large ===
-order #1: ts-bun go rust ts
-[max #1]   ts-bun   rps=   339 p50=699.1ms p95=1167.0ms p99=1437.8ms cpu/req=2.921ms cpu=92% peakRSS=1442MB cg=1500MB thr=8 throttled=492ms
-[max #1]   go       rps=   238 p50=1049.4ms p95=1523.2ms p99=1974.6ms cpu/req=3.597ms cpu=79% peakRSS=395MB cg=389MB thr=7 throttled=0ms
-[max #1]   rust     rps=   326 p50=784.4ms p95=995.5ms p99=1307.4ms cpu/req=2.473ms cpu=76% peakRSS=374MB cg=380MB thr=2 throttled=0ms
-[max #1]   ts       rps=   206 p50=660.3ms p95=7048.1ms p99=10573.1ms cpu/req=4.705ms cpu=93% peakRSS=872MB cg=912MB thr=11 throttled=1468ms
-fixed rate = 56 req/s
-order #1: rust go ts-bun ts
-[fixed #1] rust     rps=    56 p50=8.3ms p95=11.6ms p99=18.3ms cpu/req=3.552ms cpu=20% peakRSS=25MB cg=32MB thr=3 throttled=0ms
-[fixed #1] go       rps=    56 p50=8.3ms p95=11.5ms p99=15.8ms cpu/req=4.394ms cpu=24% peakRSS=38MB cg=44MB thr=6 throttled=0ms
-[fixed #1] ts-bun   rps=    56 p50=8.4ms p95=10.8ms p99=15.6ms cpu/req=3.851ms cpu=21% peakRSS=79MB cg=134MB thr=7 throttled=0ms
-[fixed #1] ts       rps=    56 p50=8.4ms p95=14.2ms p99=25.1ms cpu/req=7.322ms cpu=40% peakRSS=202MB cg=217MB thr=11 throttled=0ms
+##### sdk-default integrity small at 500 req/s — 17:25:56
+config {"LABEL":"fair/sdk-small","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"small","rate":500}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  37%  0.769 ms/req  rss 79/83 MB (cgroup 90)  fail 0 drop 0  || small p50 2.9 p99 16
+  ts      cpu  58%  1.194 ms/req  rss 167/168 MB (cgroup 154)  fail 0 drop 0  || small p50 4.3 p99 51
+  rust    cpu  30%  0.631 ms/req  rss 39/39 MB (cgroup 38)  fail 0 drop 0  || small p50 3.1 p99 13
+rep 2 order: ts rust go
+  ts      cpu  60%  1.252 ms/req  rss 170/173 MB (cgroup 125)  fail 0 drop 0  || small p50 5.2 p99 56
+  rust    cpu  31%  0.651 ms/req  rss 39/39 MB (cgroup 38)  fail 0 drop 0  || small p50 3.4 p99 13
+  go      cpu  38%  0.790 ms/req  rss 70/74 MB (cgroup 67)  fail 0 drop 0  || small p50 3.2 p99 15
+rep 3 order: go ts rust
+  go      cpu  39%  0.799 ms/req  rss 72/75 MB (cgroup 68)  fail 0 drop 0  || small p50 3.4 p99 19
+  ts      cpu  58%  1.173 ms/req  rss 166/171 MB (cgroup 122)  fail 0 drop 0  || small p50 3.9 p99 55
+  rust    cpu  31%  0.633 ms/req  rss 40/40 MB (cgroup 38)  fail 0 drop 0  || small p50 3.1 p99 13
+done: results/fair/sdk-small
 
-=== mode=real scenario=batch ===
-order #1: go rust ts ts-bun
-[max #1]   go       rps=   105 p50=2319.3ms p95=3600.4ms p99=4134.0ms cpu/req=8.109ms cpu=80% peakRSS=1260MB cg=1277MB thr=6 throttled=2ms
-[max #1]   rust     rps=   115 p50=2112.7ms p95=4062.8ms p99=4794.1ms cpu/req=6.523ms cpu=71% peakRSS=766MB cg=775MB thr=95 throttled=735ms
-[max #1]   ts       rps=    59 p50=1950.0ms p95=12046.6ms p99=12588.9ms cpu/req=16.898ms cpu=96% peakRSS=565MB cg=602MB thr=11 throttled=8938ms
-[max #1]   ts-bun   rps=   113 p50=2191.7ms p95=2638.4ms p99=2680.4ms cpu/req=5.378ms cpu=58% peakRSS=555MB cg=621MB thr=7 throttled=280ms
-fixed rate = 18 req/s
-order #1: ts ts-bun rust go
-[fixed #1] ts       rps=    18 p50=19.1ms p95=29.5ms p99=75.6ms cpu/req=22.155ms cpu=39% peakRSS=165MB cg=116MB thr=11 throttled=41ms
-[fixed #1] ts-bun   rps=    18 p50=18.1ms p95=24.6ms p99=28.9ms cpu/req=9.509ms cpu=17% peakRSS=69MB cg=45MB thr=7 throttled=0ms
-[fixed #1] rust     rps=    18 p50=18.8ms p95=26.2ms p99=31.0ms cpu/req=10.420ms cpu=18% peakRSS=38MB cg=43MB thr=2 throttled=0ms
-[fixed #1] go       rps=    18 p50=19.2ms p95=27.2ms p99=39.2ms cpu/req=13.450ms cpu=24% peakRSS=35MB cg=43MB thr=6 throttled=0ms
+##### sdk-default integrity large at 40 req/s — 17:37:35
+config {"LABEL":"fair/sdk-large","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  28%  7.107 ms/req  rss 23/27 MB (cgroup 16)  fail 0 drop 0  || large p50 13.4 p99 36
+  ts      cpu  48%  12.138 ms/req  rss 194/205 MB (cgroup 153)  fail 0 drop 0  || large p50 16.7 p99 61
+  rust    cpu  21%  5.325 ms/req  rss 11/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 23
+rep 2 order: ts rust go
+  ts      cpu  48%  12.143 ms/req  rss 201/212 MB (cgroup 161)  fail 0 drop 0  || large p50 15.7 p99 58
+  rust    cpu  20%  5.263 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.0 p99 25
+  go      cpu  28%  7.017 ms/req  rss 23/26 MB (cgroup 16)  fail 0 drop 0  || large p50 13.3 p99 31
+rep 3 order: go ts rust
+  go      cpu  29%  7.372 ms/req  rss 24/28 MB (cgroup 17)  fail 0 drop 0  || large p50 14.7 p99 42
+  ts      cpu  47%  12.033 ms/req  rss 198/209 MB (cgroup 157)  fail 0 drop 0  || large p50 16.5 p99 63
+  rust    cpu  21%  5.221 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 20
+done: results/fair/sdk-large
 
-done in 10.3 min -> results/v3/main-r1.json
+##### sdk-default integrity batch at 16 req/s — 17:49:01
+config {"LABEL":"fair/sdk-batch","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"batch","rate":16}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  23%  14.539 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 19.4 p99 69
+  ts      cpu  39%  25.082 ms/req  rss 159/162 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.2 p99 94
+  rust    cpu  12%  7.858 ms/req  rss 22/23 MB (cgroup 18)  fail 0 drop 0  || batch p50 16.4 p99 36
+rep 2 order: ts rust go
+  ts      cpu  41%  25.902 ms/req  rss 161/162 MB (cgroup 111)  fail 0 drop 0  || batch p50 30.6 p99 100
+  rust    cpu  13%  8.513 ms/req  rss 22/23 MB (cgroup 17)  fail 0 drop 0  || batch p50 18.5 p99 50
+  go      cpu  24%  15.029 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 23.0 p99 55
+rep 3 order: go ts rust
+  go      cpu  22%  14.049 ms/req  rss 28/32 MB (cgroup 22)  fail 0 drop 0  || batch p50 18.5 p99 45
+  ts      cpu  38%  24.334 ms/req  rss 160/161 MB (cgroup 110)  fail 0 drop 0  || batch p50 26.2 p99 93
+  rust    cpu  12%  7.887 ms/req  rss 22/23 MB (cgroup 18)  fail 0 drop 0  || batch p50 15.6 p99 39
+done: results/fair/sdk-batch
 
-##### main r2 — 13:47:39
+##### prodlike — 18:00:31
+config {"LABEL":"fair/prodlike","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":13,"WARMUP":15,"DURATION":150,"MIX":[{"payload":"small","rate":200},{"payload":"large","rate":6},{"payload":"batch","rate":2}],"BURSTS":[{"payload":"large","rate":40,"seconds":15,"every":50}],"DEPS":"proxy","LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: ts ts-bun go rust
+  ts      cpu  57%  2.636 ms/req  rss 214/277 MB (cgroup 232)  fail 0 drop 0  || small p50 66.7 p99 205 | large p50 74.9 p99 223 | batch p50 114.3 p99 284 | burst-large p50 114.2 p99 310
+  ts-bun  cpu  32%  1.460 ms/req  rss 77/222 MB (cgroup 189)  fail 0 drop 0  || small p50 63.3 p99 160 | large p50 75.8 p99 158 | batch p50 106.6 p99 205 | burst-large p50 80.2 p99 229
+  go      cpu  35%  1.597 ms/req  rss 75/104 MB (cgroup 98)  fail 0 drop 0  || small p50 58.2 p99 166 | large p50 69.1 p99 165 | batch p50 96.5 p99 245 | burst-large p50 69.7 p99 294
+  rust    cpu  23%  1.058 ms/req  rss 58/78 MB (cgroup 76)  fail 0 drop 0  || small p50 50.8 p99 82 | large p50 57.0 p99 88 | batch p50 81.9 p99 114 | burst-large p50 58.0 p99 112
+rep 2 order: go rust ts ts-bun
+  go      cpu  29%  1.327 ms/req  rss 71/96 MB (cgroup 89)  fail 0 drop 0  || small p50 50.5 p99 88 | large p50 58.3 p99 95 | batch p50 83.4 p99 110 | burst-large p50 59.4 p99 148
+  rust    cpu  25%  1.134 ms/req  rss 57/77 MB (cgroup 74)  fail 0 drop 0  || small p50 51.7 p99 87 | large p50 58.3 p99 93 | batch p50 85.3 p99 125 | burst-large p50 59.2 p99 112
+  ts      cpu  56%  2.575 ms/req  rss 213/272 MB (cgroup 225)  fail 0 drop 0  || small p50 64.2 p99 198 | large p50 77.0 p99 218 | batch p50 109.0 p99 270 | burst-large p50 103.1 p99 331
+  ts-bun  cpu  28%  1.308 ms/req  rss 79/223 MB (cgroup 187)  fail 0 drop 0  || small p50 54.0 p99 101 | large p50 64.0 p99 117 | batch p50 90.1 p99 137 | burst-large p50 63.7 p99 140
+rep 3 order: ts ts-bun go rust
+  ts      cpu  57%  2.609 ms/req  rss 219/274 MB (cgroup 228)  fail 0 drop 0  || small p50 66.4 p99 215 | large p50 75.1 p99 256 | batch p50 112.0 p99 290 | burst-large p50 113.2 p99 351
+  ts-bun  cpu  31%  1.411 ms/req  rss 79/218 MB (cgroup 182)  fail 0 drop 0  || small p50 57.7 p99 121 | large p50 66.7 p99 139 | batch p50 93.4 p99 151 | burst-large p50 70.6 p99 175
+  go      cpu  35%  1.611 ms/req  rss 75/106 MB (cgroup 101)  fail 0 drop 0  || small p50 61.1 p99 165 | large p50 70.7 p99 172 | batch p50 97.7 p99 223 | burst-large p50 73.8 p99 282
+  rust    cpu  26%  1.197 ms/req  rss 59/81 MB (cgroup 78)  fail 0 drop 0  || small p50 53.7 p99 99 | large p50 62.4 p99 109 | batch p50 87.3 p99 134 | burst-large p50 62.4 p99 169
+done: results/fair/prodlike
 
-=== mode=real scenario=small ===
-order #1: ts-bun go ts rust
-[max #1]   ts-bun   rps=  6166 p50=26.2ms p95=85.2ms p99=367.9ms cpu/req=0.100ms cpu=58% peakRSS=70MB cg=124MB thr=7 throttled=1ms
-[max #1]   go       rps=  5509 p50=36.4ms p95=77.4ms p99=307.0ms cpu/req=0.153ms cpu=80% peakRSS=75MB cg=69MB thr=6 throttled=5ms
-[max #1]   ts       rps=  2772 p50=84.3ms p95=174.1ms p99=291.5ms cpu/req=0.347ms cpu=91% peakRSS=199MB cg=241MB thr=11 throttled=2884ms
-[max #1]   rust     rps=  4036 p50=48.3ms p95=168.6ms p99=292.7ms cpu/req=0.158ms cpu=62% peakRSS=34MB cg=39MB thr=2 throttled=0ms
-fixed rate = 785 req/s
-order #1: go ts-bun rust ts
-[fixed #1] go       rps=   785 p50=2.1ms p95=15.8ms p99=144.7ms cpu/req=0.254ms cpu=20% peakRSS=57MB cg=66MB thr=6 throttled=0ms
-[fixed #1] ts-bun   rps=   785 p50=1.7ms p95=3.7ms p99=16.4ms cpu/req=0.168ms cpu=13% peakRSS=58MB cg=111MB thr=6 throttled=0ms
-[fixed #1] rust     rps=   785 p50=2.1ms p95=35.7ms p99=237.3ms cpu/req=0.187ms cpu=14% peakRSS=26MB cg=25MB thr=6 throttled=0ms
-[fixed #1] ts       rps=   785 p50=5.5ms p95=161.5ms p99=266.5ms cpu/req=0.841ms cpu=64% peakRSS=179MB cg=221MB thr=11 throttled=483ms
+##### lowmem (512 MB) — 18:35:13
+config {"LABEL":"fair/lowmem","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":14,"WARMUP":15,"DURATION":150,"MIX":[{"payload":"small","rate":200},{"payload":"large","rate":6},{"payload":"batch","rate":2}],"BURSTS":[{"payload":"large","rate":40,"seconds":15,"every":50}],"DEPS":"proxy","LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"MEMORY":"512m","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: rust ts ts-bun go
+  rust    cpu  23%  1.078 ms/req  rss 57/78 MB (cgroup 75)  fail 0 drop 0  || small p50 50.8 p99 81 | large p50 57.7 p99 92 | batch p50 82.1 p99 104 | burst-large p50 58.7 p99 106
+  ts      cpu  65%  2.999 ms/req  rss 196/268 MB (cgroup 224)  fail 0 drop 0  || small p50 70.3 p99 350 | large p50 77.6 p99 392 | batch p50 124.3 p99 359 | burst-large p50 167.3 p99 578
+  ts-bun  cpu  28%  1.276 ms/req  rss 77/225 MB (cgroup 189)  fail 0 drop 0  || small p50 53.0 p99 94 | large p50 62.0 p99 104 | batch p50 88.9 p99 137 | burst-large p50 62.0 p99 144
+  go      cpu  32%  1.498 ms/req  rss 71/106 MB (cgroup 99)  fail 0 drop 0  || small p50 53.9 p99 100 | large p50 62.4 p99 109 | batch p50 90.5 p99 129 | burst-large p50 62.7 p99 174
+rep 2 order: ts-bun rust go ts
+  ts-bun  cpu  30%  1.371 ms/req  rss 77/216 MB (cgroup 180)  fail 0 drop 0  || small p50 55.4 p99 111 | large p50 65.1 p99 124 | batch p50 92.3 p99 148 | burst-large p50 67.1 p99 159
+  rust    cpu  26%  1.215 ms/req  rss 59/83 MB (cgroup 81)  fail 0 drop 0  || small p50 54.1 p99 106 | large p50 59.9 p99 107 | batch p50 86.8 p99 120 | burst-large p50 62.8 p99 216
+  go      cpu  34%  1.552 ms/req  rss 73/104 MB (cgroup 98)  fail 0 drop 0  || small p50 56.5 p99 202 | large p50 63.6 p99 182 | batch p50 86.2 p99 249 | burst-large p50 69.2 p99 292
+  ts      cpu  67%  3.079 ms/req  rss 220/322 MB (cgroup 278)  fail 0 drop 0  || small p50 80.4 p99 737 | large p50 90.0 p99 777 | batch p50 128.9 p99 782 | burst-large p50 215.4 p99 1102
+rep 3 order: ts rust ts-bun go
+  ts      cpu  66%  3.063 ms/req  rss 220/295 MB (cgroup 251)  fail 0 drop 0  || small p50 78.4 p99 591 | large p50 87.0 p99 695 | batch p50 126.6 p99 690 | burst-large p50 229.6 p99 808
+  rust    cpu  26%  1.220 ms/req  rss 58/77 MB (cgroup 75)  fail 0 drop 0  || small p50 55.3 p99 102 | large p50 63.5 p99 119 | batch p50 89.7 p99 139 | burst-large p50 64.7 p99 157
+  ts-bun  cpu  30%  1.388 ms/req  rss 76/227 MB (cgroup 213)  fail 0 drop 0  || small p50 56.3 p99 124 | large p50 65.7 p99 145 | batch p50 93.8 p99 165 | burst-large p50 68.3 p99 196
+  go      cpu  33%  1.533 ms/req  rss 71/100 MB (cgroup 105)  fail 0 drop 0  || small p50 54.9 p99 105 | large p50 61.8 p99 107 | batch p50 85.7 p99 143 | burst-large p50 64.9 p99 157
+done: results/fair/lowmem
 
-=== mode=real scenario=large ===
-order #1: ts-bun ts rust go
-[max #1]   ts-bun   rps=   193 p50=1259.2ms p95=2154.5ms p99=2327.8ms cpu/req=5.154ms cpu=94% peakRSS=1653MB cg=1707MB thr=8 throttled=752ms
-[max #1]   ts       rps=   166 p50=674.7ms p95=9760.9ms p99=10561.8ms cpu/req=5.806ms cpu=93% peakRSS=938MB cg=979MB thr=11 throttled=2044ms
-[max #1]   rust     rps=   316 p50=800.4ms p95=1089.9ms p99=1315.0ms cpu/req=2.517ms cpu=75% peakRSS=370MB cg=371MB thr=2 throttled=0ms
-[max #1]   go       rps=   258 p50=991.9ms p95=1288.7ms p99=1610.6ms cpu/req=3.307ms cpu=81% peakRSS=234MB cg=240MB thr=6 throttled=3ms
-fixed rate = 56 req/s
-order #1: go ts-bun ts rust
-[fixed #1] go       rps=    56 p50=8.3ms p95=11.6ms p99=22.6ms cpu/req=4.071ms cpu=22% peakRSS=38MB cg=33MB thr=7 throttled=0ms
-[fixed #1] ts-bun   rps=    56 p50=8.6ms p95=11.0ms p99=16.8ms cpu/req=3.892ms cpu=22% peakRSS=88MB cg=140MB thr=7 throttled=0ms
-[fixed #1] ts       rps=    56 p50=8.3ms p95=12.0ms p99=25.4ms cpu/req=6.398ms cpu=35% peakRSS=189MB cg=213MB thr=11 throttled=6ms
-[fixed #1] rust     rps=    56 p50=8.4ms p95=12.1ms p99=19.4ms cpu/req=3.633ms cpu=20% peakRSS=25MB cg=33MB thr=3 throttled=0ms
+##### inflight — 19:09:58
+config {"LABEL":"fair/inflight","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":15,"WARMUP":10,"DURATION":90,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"proxy","LAT":{"s3":[2000,0],"pg":[0,1],"redis":[0,0]},"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: rust ts go ts-bun
+  rust    cpu  23%  5.830 ms/req  rss 155/160 MB (cgroup 163)  fail 0 drop 0  || large p50 2014.6 p99 2036
+  ts      cpu  38%  9.878 ms/req  rss 529/561 MB (cgroup 564)  fail 0 drop 0  || large p50 2018.1 p99 2068
+  go      cpu  21%  5.343 ms/req  rss 199/205 MB (cgroup 195)  fail 0 drop 0  || large p50 2012.5 p99 2031
+  ts-bun  cpu  29%  7.408 ms/req  rss 504/740 MB (cgroup 705)  fail 0 drop 0  || large p50 2015.3 p99 2036
+rep 2 order: go ts ts-bun rust
+  go      cpu  22%  5.627 ms/req  rss 198/206 MB (cgroup 197)  fail 0 drop 0  || large p50 2014.2 p99 2035
+  ts      cpu  39%  9.995 ms/req  rss 519/559 MB (cgroup 511)  fail 0 drop 0  || large p50 2019.6 p99 2073
+  ts-bun  cpu  28%  7.292 ms/req  rss 511/751 MB (cgroup 716)  fail 0 drop 0  || large p50 2015.3 p99 2037
+  rust    cpu  23%  5.904 ms/req  rss 154/160 MB (cgroup 156)  fail 0 drop 0  || large p50 2015.3 p99 2038
+rep 3 order: ts-bun rust ts go
+  ts-bun  cpu  28%  7.324 ms/req  rss 508/781 MB (cgroup 746)  fail 0 drop 0  || large p50 2015.5 p99 2038
+  rust    cpu  23%  5.921 ms/req  rss 154/161 MB (cgroup 156)  fail 0 drop 0  || large p50 2015.7 p99 2046
+  ts      cpu  38%  9.845 ms/req  rss 519/555 MB (cgroup 507)  fail 0 drop 0  || large p50 2018.1 p99 2071
+  go      cpu  18%  4.781 ms/req  rss 198/204 MB (cgroup 195)  fail 0 drop 0  || large p50 2009.8 p99 2020
+done: results/fair/inflight
 
-=== mode=real scenario=batch ===
-order #1: go rust ts ts-bun
-[max #1]   go       rps=   113 p50=2130.3ms p95=3108.8ms p99=3789.4ms cpu/req=7.353ms cpu=78% peakRSS=1312MB cg=1328MB thr=6 throttled=3ms
-[max #1]   rust     rps=   124 p50=2135.1ms p95=2983.0ms p99=3282.5ms cpu/req=6.393ms cpu=76% peakRSS=837MB cg=836MB thr=73 throttled=526ms  NON-200=44 {"500":44} {}
-[max #1]   ts       rps=    60 p50=1605.3ms p95=11826.4ms p99=12198.6ms cpu/req=16.565ms cpu=97% peakRSS=482MB cg=526MB thr=11 throttled=8219ms
-[max #1]   ts-bun   rps=   124 p50=2009.8ms p95=2266.2ms p99=2306.2ms cpu/req=4.635ms cpu=55% peakRSS=566MB cg=644MB thr=7 throttled=192ms
-fixed rate = 18 req/s
-order #1: ts go rust ts-bun
-[fixed #1] ts       rps=    18 p50=19.7ms p95=26.2ms p99=31.3ms cpu/req=21.066ms cpu=37% peakRSS=165MB cg=209MB thr=11 throttled=15ms
-[fixed #1] go       rps=    18 p50=19.6ms p95=26.4ms p99=30.4ms cpu/req=13.472ms cpu=24% peakRSS=34MB cg=44MB thr=6 throttled=0ms
-[fixed #1] rust     rps=    18 p50=18.9ms p95=26.8ms p99=35.8ms cpu/req=10.290ms cpu=18% peakRSS=40MB cg=43MB thr=2 throttled=0ms
-[fixed #1] ts-bun   rps=    18 p50=18.1ms p95=24.8ms p99=28.6ms cpu/req=9.509ms cpu=17% peakRSS=71MB cg=130MB thr=7 throttled=0ms
+##### done — 19:32:04
+######## pass: 6 repeats — 2026-11-28 19:32:04
+ Container mailbench-postgres-1 Running 
+ Container mailbench-s3-1 Running 
+ Container mailbench-redis-1 Running 
+ Container mailbench-postgres-1 Waiting 
+ Container mailbench-s3-1 Waiting 
+ Container mailbench-redis-1 Waiting 
+ Container mailbench-s3-1 Healthy 
+ Container mailbench-redis-1 Healthy 
+ Container mailbench-postgres-1 Healthy 
 
-done in 10.1 min -> results/v3/main-r2.json
+##### main small at 500 req/s — 19:32:04
+config {"LABEL":"fair/main-small","LANGS":["ts","ts-bun","go","rust"],"REPS":6,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"small","rate":500}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  39%  0.803 ms/req  rss 72/75 MB (cgroup 67)  fail 0 drop 0  || small p50 3.4 p99 18 (already done)
+  rust    cpu  31%  0.634 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 3.2 p99 18 (already done)
+  ts-bun  cpu  28%  0.576 ms/req  rss 57/62 MB (cgroup 25)  fail 0 drop 0  || small p50 2.3 p99 12 (already done)
+  ts      cpu  57%  1.187 ms/req  rss 162/164 MB (cgroup 116)  fail 0 drop 0  || small p50 4.4 p99 55 (already done)
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  31%  0.635 ms/req  rss 57/63 MB (cgroup 26)  fail 0 drop 0  || small p50 3.1 p99 15 (already done)
+  rust    cpu  29%  0.588 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 2.5 p99 14 (already done)
+  ts      cpu  53%  1.073 ms/req  rss 164/168 MB (cgroup 119)  fail 0 drop 0  || small p50 2.5 p99 45 (already done)
+  go      cpu  35%  0.723 ms/req  rss 72/75 MB (cgroup 68)  fail 0 drop 0  || small p50 2.4 p99 13 (already done)
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  30%  0.628 ms/req  rss 58/63 MB (cgroup 26)  fail 0 drop 0  || small p50 3.1 p99 19 (already done)
+  rust    cpu  32%  0.668 ms/req  rss 40/40 MB (cgroup 38)  fail 0 drop 0  || small p50 4.6 p99 44 (already done)
+  go      cpu  40%  0.837 ms/req  rss 72/76 MB (cgroup 68)  fail 0 drop 0  || small p50 5.0 p99 29 (already done)
+  ts      cpu  60%  1.244 ms/req  rss 163/165 MB (cgroup 118)  fail 0 drop 0  || small p50 5.2 p99 57 (already done)
+rep 4 order: ts-bun rust ts go
+  ts-bun  cpu  25%  0.501 ms/req  rss 54/60 MB (cgroup 26)  fail 0 drop 0  || small p50 1.6 p99 10
+  rust    cpu  29%  0.582 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 2.5 p99 13
+  ts      cpu  60%  1.238 ms/req  rss 162/166 MB (cgroup 118)  fail 0 drop 0  || small p50 5.7 p99 58
+  go      cpu  40%  0.838 ms/req  rss 70/89 MB (cgroup 82)  fail 0 drop 0  || small p50 5.1 p99 52
+rep 5 order: rust ts-bun go ts
+  rust    cpu  32%  0.670 ms/req  rss 41/41 MB (cgroup 39)  fail 0 drop 0  || small p50 8.6 p99 72
+  ts-bun  cpu  34%  0.701 ms/req  rss 57/63 MB (cgroup 29)  fail 0 drop 0  || small p50 8.0 p99 63
+  go      cpu  39%  0.815 ms/req  rss 74/79 MB (cgroup 72)  fail 0 drop 0  || small p50 9.1 p99 80
+  ts      cpu  59%  1.217 ms/req  rss 168/186 MB (cgroup 139)  fail 0 drop 0  || small p50 10.0 p99 110
+rep 6 order: ts-bun rust ts go
+  ts-bun  cpu  31%  0.641 ms/req  rss 55/62 MB (cgroup 28)  fail 0 drop 0  || small p50 3.4 p99 18
+  rust    cpu  32%  0.661 ms/req  rss 40/39 MB (cgroup 38)  fail 0 drop 0  || small p50 4.0 p99 18
+  ts      cpu  58%  1.198 ms/req  rss 164/168 MB (cgroup 120)  fail 0 drop 0  || small p50 5.0 p99 53
+  go      cpu  39%  0.814 ms/req  rss 71/76 MB (cgroup 68)  fail 0 drop 0  || small p50 4.3 p99 30
+done: results/fair/main-small
 
-##### main r3 — 13:57:48
+##### main large at 40 req/s — 19:47:39
+config {"LABEL":"fair/main-large","LANGS":["ts","ts-bun","go","rust"],"REPS":6,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  26%  6.512 ms/req  rss 24/28 MB (cgroup 17)  fail 0 drop 0  || large p50 11.6 p99 34 (already done)
+  rust    cpu  20%  5.052 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 27 (already done)
+  ts-bun  cpu  28%  7.239 ms/req  rss 99/113 MB (cgroup 73)  fail 0 drop 0  || large p50 13.3 p99 35 (already done)
+  ts      cpu  46%  11.582 ms/req  rss 214/225 MB (cgroup 173)  fail 0 drop 0  || large p50 15.7 p99 60 (already done)
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  29%  7.414 ms/req  rss 99/113 MB (cgroup 73)  fail 0 drop 0  || large p50 14.4 p99 55 (already done)
+  rust    cpu  20%  5.174 ms/req  rss 11/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.4 p99 33 (already done)
+  ts      cpu  40%  10.134 ms/req  rss 188/197 MB (cgroup 145)  fail 0 drop 0  || large p50 12.4 p99 40 (already done)
+  go      cpu  26%  6.576 ms/req  rss 24/27 MB (cgroup 16)  fail 0 drop 0  || large p50 11.4 p99 26 (already done)
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  28%  7.242 ms/req  rss 100/110 MB (cgroup 70)  fail 0 drop 0  || large p50 13.3 p99 36 (already done)
+  rust    cpu  21%  5.340 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 12.2 p99 37 (already done)
+  go      cpu  27%  6.966 ms/req  rss 24/28 MB (cgroup 16)  fail 0 drop 0  || large p50 13.6 p99 43 (already done)
+  ts      cpu  45%  11.406 ms/req  rss 198/208 MB (cgroup 156)  fail 0 drop 0  || large p50 14.8 p99 60 (already done)
+rep 4 order: ts-bun rust ts go
+  ts-bun  cpu  28%  7.048 ms/req  rss 97/109 MB (cgroup 72)  fail 0 drop 0  || large p50 12.5 p99 29
+  rust    cpu  19%  4.893 ms/req  rss 11/15 MB (cgroup 9)  fail 0 drop 0  || large p50 9.9 p99 21
+  ts      cpu  44%  11.187 ms/req  rss 194/206 MB (cgroup 155)  fail 0 drop 0  || large p50 14.2 p99 49
+  go      cpu  26%  6.617 ms/req  rss 23/26 MB (cgroup 16)  fail 0 drop 0  || large p50 12.0 p99 27
+rep 5 order: rust ts-bun go ts
+  rust    cpu  20%  5.214 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.4 p99 30
+  ts-bun  cpu  28%  7.116 ms/req  rss 97/111 MB (cgroup 74)  fail 0 drop 0  || large p50 12.5 p99 32
+  go      cpu  26%  6.557 ms/req  rss 23/27 MB (cgroup 16)  fail 0 drop 0  || large p50 11.4 p99 27
+  ts      cpu  44%  11.144 ms/req  rss 188/207 MB (cgroup 155)  fail 0 drop 0  || large p50 13.7 p99 52
+rep 6 order: ts-bun rust ts go
+  ts-bun  cpu  26%  6.554 ms/req  rss 95/105 MB (cgroup 68)  fail 0 drop 0  || large p50 10.5 p99 20
+  rust    cpu  19%  4.928 ms/req  rss 11/15 MB (cgroup 9)  fail 0 drop 0  || large p50 9.9 p99 19
+  ts      cpu  43%  10.956 ms/req  rss 191/201 MB (cgroup 149)  fail 0 drop 0  || large p50 13.4 p99 48
+  go      cpu  25%  6.351 ms/req  rss 23/26 MB (cgroup 15)  fail 0 drop 0  || large p50 10.9 p99 21
+done: results/fair/main-large
 
-=== mode=real scenario=small ===
-order #1: rust ts go ts-bun
-[max #1]   rust     rps=  7113 p50=25.9ms p95=67.2ms p99=302.7ms cpu/req=0.097ms cpu=65% peakRSS=31MB cg=30MB thr=12 throttled=0ms
-[max #1]   ts       rps=  3106 p50=77.0ms p95=126.7ms p99=282.7ms cpu/req=0.311ms cpu=92% peakRSS=199MB cg=244MB thr=11 throttled=3074ms
-[max #1]   go       rps=  6203 p50=32.9ms p95=55.7ms p99=304.3ms cpu/req=0.132ms cpu=77% peakRSS=79MB cg=83MB thr=6 throttled=1ms
-[max #1]   ts-bun   rps=  6541 p50=25.4ms p95=93.6ms p99=309.5ms cpu/req=0.111ms cpu=68% peakRSS=72MB cg=123MB thr=7 throttled=47ms
-fixed rate = 785 req/s
-order #1: ts ts-bun go rust
-[fixed #1] ts       rps=   785 p50=1.9ms p95=4.7ms p99=66.2ms cpu/req=0.428ms cpu=33% peakRSS=173MB cg=213MB thr=11 throttled=0ms
-[fixed #1] ts-bun   rps=   785 p50=2.1ms p95=8.6ms p99=61.2ms cpu/req=0.221ms cpu=17% peakRSS=64MB cg=39MB thr=6 throttled=0ms
-[fixed #1] go       rps=   785 p50=1.7ms p95=13.3ms p99=139.6ms cpu/req=0.209ms cpu=16% peakRSS=55MB cg=63MB thr=7 throttled=0ms
-[fixed #1] rust     rps=   785 p50=1.6ms p95=46.1ms p99=205.0ms cpu/req=0.132ms cpu=10% peakRSS=27MB cg=32MB thr=2 throttled=0ms
+##### main batch at 16 req/s — 20:02:47
+config {"LABEL":"fair/main-batch","LANGS":["ts","ts-bun","go","rust"],"REPS":6,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"batch","rate":16}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  22%  14.077 ms/req  rss 29/33 MB (cgroup 22)  fail 0 drop 0  || batch p50 19.5 p99 41 (already done)
+  rust    cpu  13%  8.275 ms/req  rss 25/26 MB (cgroup 20)  fail 0 drop 0  || batch p50 17.6 p99 44 (already done)
+  ts-bun  cpu  13%  8.156 ms/req  rss 65/77 MB (cgroup 37)  fail 0 drop 0  || batch p50 16.6 p99 41 (already done)
+  ts      cpu  41%  25.886 ms/req  rss 163/171 MB (cgroup 120)  fail 0 drop 0  || batch p50 30.6 p99 102 (already done)
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  13%  8.321 ms/req  rss 66/76 MB (cgroup 36)  fail 0 drop 0  || batch p50 18.7 p99 49 (already done)
+  rust    cpu  13%  8.582 ms/req  rss 25/26 MB (cgroup 20)  fail 0 drop 0  || batch p50 18.9 p99 51 (already done)
+  ts      cpu  41%  26.015 ms/req  rss 159/161 MB (cgroup 109)  fail 0 drop 0  || batch p50 33.2 p99 102 (already done)
+  go      cpu  23%  14.348 ms/req  rss 28/33 MB (cgroup 22)  fail 0 drop 0  || batch p50 19.7 p99 50 (already done)
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  13%  8.153 ms/req  rss 65/76 MB (cgroup 36)  fail 0 drop 0  || batch p50 16.4 p99 46 (already done)
+  rust    cpu  12%  7.452 ms/req  rss 25/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 14.8 p99 31 (already done)
+  go      cpu  20%  12.450 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 15.0 p99 34 (already done)
+  ts      cpu  37%  23.826 ms/req  rss 159/162 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.1 p99 87 (already done)
+rep 4 order: ts-bun rust ts go
+  ts-bun  cpu  11%  6.989 ms/req  rss 63/74 MB (cgroup 37)  fail 0 drop 0  || batch p50 12.3 p99 28
+  rust    cpu  12%  7.502 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 15.3 p99 33
+  ts      cpu  37%  23.492 ms/req  rss 160/165 MB (cgroup 114)  fail 0 drop 0  || batch p50 25.2 p99 85
+  go      cpu  21%  13.263 ms/req  rss 27/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 17.1 p99 40
+rep 5 order: rust ts-bun go ts
+  rust    cpu  12%  7.884 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 16.1 p99 38
+  ts-bun  cpu  12%  7.822 ms/req  rss 64/74 MB (cgroup 37)  fail 0 drop 0  || batch p50 15.4 p99 38
+  go      cpu  22%  13.773 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 18.1 p99 41
+  ts      cpu  38%  24.404 ms/req  rss 160/164 MB (cgroup 113)  fail 0 drop 0  || batch p50 28.0 p99 94
+rep 6 order: ts-bun rust ts go
+  ts-bun  cpu  12%  7.769 ms/req  rss 63/75 MB (cgroup 38)  fail 0 drop 0  || batch p50 15.5 p99 35
+  rust    cpu  12%  7.614 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 15.2 p99 35
+  ts      cpu  38%  24.278 ms/req  rss 160/161 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.4 p99 87
+  go      cpu  21%  13.459 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 17.7 p99 40
+done: results/fair/main-batch
 
-=== mode=real scenario=large ===
-order #1: go ts ts-bun rust
-[max #1]   go       rps=   201 p50=1280.0ms p95=1868.1ms p99=2281.0ms cpu/req=4.219ms cpu=80% peakRSS=402MB cg=406MB thr=6 throttled=0ms
-[max #1]   ts       rps=   167 p50=774.3ms p95=9740.6ms p99=10565.2ms cpu/req=5.877ms cpu=96% peakRSS=909MB cg=910MB thr=11 throttled=2075ms
-[max #1]   ts-bun   rps=   317 p50=747.0ms p95=1303.0ms p99=1646.6ms cpu/req=3.139ms cpu=96% peakRSS=1683MB cg=1745MB thr=8 throttled=624ms
-[max #1]   rust     rps=   247 p50=1027.3ms p95=1342.0ms p99=1824.9ms cpu/req=3.258ms cpu=76% peakRSS=353MB cg=352MB thr=10 throttled=8ms
-fixed rate = 56 req/s
-order #1: rust ts-bun go ts
-[fixed #1] rust     rps=    56 p50=7.5ms p95=12.2ms p99=29.5ms cpu/req=3.436ms cpu=19% peakRSS=25MB cg=29MB thr=2 throttled=0ms
-[fixed #1] ts-bun   rps=    56 p50=8.7ms p95=14.5ms p99=23.9ms cpu/req=3.936ms cpu=22% peakRSS=91MB cg=67MB thr=6 throttled=0ms
-[fixed #1] go       rps=    56 p50=8.4ms p95=11.6ms p99=16.3ms cpu/req=4.349ms cpu=24% peakRSS=37MB cg=42MB thr=6 throttled=0ms
-[fixed #1] ts       rps=    56 p50=8.3ms p95=11.6ms p99=14.8ms cpu/req=6.239ms cpu=34% peakRSS=193MB cg=235MB thr=11 throttled=0ms
+##### sdk-default integrity small at 500 req/s — 20:18:03
+config {"LABEL":"fair/sdk-small","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"small","rate":500}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  37%  0.769 ms/req  rss 79/83 MB (cgroup 90)  fail 0 drop 0  || small p50 2.9 p99 16 (already done)
+  ts      cpu  58%  1.194 ms/req  rss 167/168 MB (cgroup 154)  fail 0 drop 0  || small p50 4.3 p99 51 (already done)
+  rust    cpu  30%  0.631 ms/req  rss 39/39 MB (cgroup 38)  fail 0 drop 0  || small p50 3.1 p99 13 (already done)
+rep 2 order: ts rust go
+  ts      cpu  60%  1.252 ms/req  rss 170/173 MB (cgroup 125)  fail 0 drop 0  || small p50 5.2 p99 56 (already done)
+  rust    cpu  31%  0.651 ms/req  rss 39/39 MB (cgroup 38)  fail 0 drop 0  || small p50 3.4 p99 13 (already done)
+  go      cpu  38%  0.790 ms/req  rss 70/74 MB (cgroup 67)  fail 0 drop 0  || small p50 3.2 p99 15 (already done)
+rep 3 order: go ts rust
+  go      cpu  39%  0.799 ms/req  rss 72/75 MB (cgroup 68)  fail 0 drop 0  || small p50 3.4 p99 19 (already done)
+  ts      cpu  58%  1.173 ms/req  rss 166/171 MB (cgroup 122)  fail 0 drop 0  || small p50 3.9 p99 55 (already done)
+  rust    cpu  31%  0.633 ms/req  rss 40/40 MB (cgroup 38)  fail 0 drop 0  || small p50 3.1 p99 13 (already done)
+done: results/fair/sdk-small
 
-=== mode=real scenario=batch ===
-order #1: go ts-bun ts rust
-[max #1]   go       rps=   114 p50=2187.0ms p95=2981.7ms p99=3876.7ms cpu/req=7.656ms cpu=83% peakRSS=1313MB cg=1323MB thr=6 throttled=4ms
-[max #1]   ts-bun   rps=   128 p50=2009.9ms p95=2173.9ms p99=2233.4ms cpu/req=4.145ms cpu=51% peakRSS=557MB cg=635MB thr=7 throttled=180ms
-[max #1]   ts       rps=    63 p50=1854.7ms p95=12116.8ms p99=12427.4ms cpu/req=16.030ms cpu=96% peakRSS=577MB cg=580MB thr=11 throttled=10216ms
-[max #1]   rust     rps=   106 p50=2215.9ms p95=4569.8ms p99=5304.2ms cpu/req=6.759ms cpu=68% peakRSS=777MB cg=788MB thr=103 throttled=889ms  NON-200=3 {"500":3} {}
-fixed rate = 18 req/s
-order #1: rust ts ts-bun go
-[fixed #1] rust     rps=    18 p50=19.4ms p95=27.4ms p99=33.8ms cpu/req=10.217ms cpu=18% peakRSS=37MB cg=36MB thr=2 throttled=0ms
-[fixed #1] ts       rps=    18 p50=19.6ms p95=25.7ms p99=32.4ms cpu/req=21.071ms cpu=37% peakRSS=168MB cg=121MB thr=11 throttled=0ms
-[fixed #1] ts-bun   rps=    18 p50=17.5ms p95=25.8ms p99=31.3ms cpu/req=9.097ms cpu=16% peakRSS=71MB cg=100MB thr=8 throttled=0ms
-[fixed #1] go       rps=    18 p50=19.6ms p95=26.5ms p99=31.5ms cpu/req=13.629ms cpu=24% peakRSS=34MB cg=42MB thr=7 throttled=0ms
+##### sdk-default integrity large at 40 req/s — 20:18:03
+config {"LABEL":"fair/sdk-large","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  28%  7.107 ms/req  rss 23/27 MB (cgroup 16)  fail 0 drop 0  || large p50 13.4 p99 36 (already done)
+  ts      cpu  48%  12.138 ms/req  rss 194/205 MB (cgroup 153)  fail 0 drop 0  || large p50 16.7 p99 61 (already done)
+  rust    cpu  21%  5.325 ms/req  rss 11/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 23 (already done)
+rep 2 order: ts rust go
+  ts      cpu  48%  12.143 ms/req  rss 201/212 MB (cgroup 161)  fail 0 drop 0  || large p50 15.7 p99 58 (already done)
+  rust    cpu  20%  5.263 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.0 p99 25 (already done)
+  go      cpu  28%  7.017 ms/req  rss 23/26 MB (cgroup 16)  fail 0 drop 0  || large p50 13.3 p99 31 (already done)
+rep 3 order: go ts rust
+  go      cpu  29%  7.372 ms/req  rss 24/28 MB (cgroup 17)  fail 0 drop 0  || large p50 14.7 p99 42 (already done)
+  ts      cpu  47%  12.033 ms/req  rss 198/209 MB (cgroup 157)  fail 0 drop 0  || large p50 16.5 p99 63 (already done)
+  rust    cpu  21%  5.221 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 20 (already done)
+done: results/fair/sdk-large
 
-done in 10.1 min -> results/v3/main-r3.json
+##### sdk-default integrity batch at 16 req/s — 20:18:03
+config {"LABEL":"fair/sdk-batch","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"batch","rate":16}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  23%  14.539 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 19.4 p99 69 (already done)
+  ts      cpu  39%  25.082 ms/req  rss 159/162 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.2 p99 94 (already done)
+  rust    cpu  12%  7.858 ms/req  rss 22/23 MB (cgroup 18)  fail 0 drop 0  || batch p50 16.4 p99 36 (already done)
+rep 2 order: ts rust go
+  ts      cpu  41%  25.902 ms/req  rss 161/162 MB (cgroup 111)  fail 0 drop 0  || batch p50 30.6 p99 100 (already done)
+  rust    cpu  13%  8.513 ms/req  rss 22/23 MB (cgroup 17)  fail 0 drop 0  || batch p50 18.5 p99 50 (already done)
+  go      cpu  24%  15.029 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 23.0 p99 55 (already done)
+rep 3 order: go ts rust
+  go      cpu  22%  14.049 ms/req  rss 28/32 MB (cgroup 22)  fail 0 drop 0  || batch p50 18.5 p99 45 (already done)
+  ts      cpu  38%  24.334 ms/req  rss 160/161 MB (cgroup 110)  fail 0 drop 0  || batch p50 26.2 p99 93 (already done)
+  rust    cpu  12%  7.887 ms/req  rss 22/23 MB (cgroup 18)  fail 0 drop 0  || batch p50 15.6 p99 39 (already done)
+done: results/fair/sdk-batch
 
-##### prodlike r2 — 14:07:56
-config {"LABEL":"v3/prodlike-r2","DURATION":180,"MIX":{"small":300,"large":10,"batch":3},"BURSTS":[{"scenario":"large","rate":60,"seconds":15,"every":60}],"LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"CONNECTIONS":"512","REPEATS":1,"LANGS":["ts","ts-bun","go","rust"],"SEED":"2002","cpus":1,"memory":"2g"}
-order #1: ts ts-bun go rust
-ts      rep 1: peakRSS 273 MB, cgroup 274 MB, median 213 MB, cpu 49%, throttled 3180 ms, threads 11 || small: p50 56 p99 172 fail 0/108000 | large: p50 63 p99 209 fail 0/6300 | batch: p50 86 p99 240 fail 0/1080 | burst-large: p50 63 p99 351 fail 0/2700
-ts-bun  rep 1: peakRSS 176 MB, cgroup 189 MB, median 74 MB, cpu 19%, throttled 0 ms, threads 7 || small: p50 52 p99 120 fail 0/108000 | large: p50 59 p99 125 fail 0/6300 | batch: p50 77 p99 162 fail 0/1080 | burst-large: p50 57 p99 118 fail 0/2700
-go      rep 1: peakRSS 97 MB, cgroup 111 MB, median 75 MB, cpu 25%, throttled 0 ms, threads 7 || small: p50 53 p99 185 fail 0/108000 | large: p50 60 p99 189 fail 0/6300 | batch: p50 78 p99 223 fail 0/1080 | burst-large: p50 57 p99 93 fail 0/2700
-rust    rep 1: peakRSS 105 MB, cgroup 112 MB, median 69 MB, cpu 23%, throttled 0 ms, threads 2 || small: p50 57 p99 181 fail 0/108000 | large: p50 63 p99 202 fail 0/6300 | batch: p50 83 p99 186 fail 0/1080 | burst-large: p50 64 p99 134 fail 0/2700
-wrote results/v3/prodlike-r2/summary.json
+##### prodlike — 20:18:03
+config {"LABEL":"fair/prodlike","LANGS":["ts","ts-bun","go","rust"],"REPS":6,"SEED":13,"WARMUP":15,"DURATION":150,"MIX":[{"payload":"small","rate":200},{"payload":"large","rate":6},{"payload":"batch","rate":2}],"BURSTS":[{"payload":"large","rate":40,"seconds":15,"every":50}],"DEPS":"proxy","LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: ts ts-bun go rust
+  ts      cpu  57%  2.636 ms/req  rss 214/277 MB (cgroup 232)  fail 0 drop 0  || small p50 66.7 p99 205 | large p50 74.9 p99 223 | batch p50 114.3 p99 284 | burst-large p50 114.2 p99 310 (already done)
+  ts-bun  cpu  32%  1.460 ms/req  rss 77/222 MB (cgroup 189)  fail 0 drop 0  || small p50 63.3 p99 160 | large p50 75.8 p99 158 | batch p50 106.6 p99 205 | burst-large p50 80.2 p99 229 (already done)
+  go      cpu  35%  1.597 ms/req  rss 75/104 MB (cgroup 98)  fail 0 drop 0  || small p50 58.2 p99 166 | large p50 69.1 p99 165 | batch p50 96.5 p99 245 | burst-large p50 69.7 p99 294 (already done)
+  rust    cpu  23%  1.058 ms/req  rss 58/78 MB (cgroup 76)  fail 0 drop 0  || small p50 50.8 p99 82 | large p50 57.0 p99 88 | batch p50 81.9 p99 114 | burst-large p50 58.0 p99 112 (already done)
+rep 2 order: go rust ts ts-bun
+  go      cpu  29%  1.327 ms/req  rss 71/96 MB (cgroup 89)  fail 0 drop 0  || small p50 50.5 p99 88 | large p50 58.3 p99 95 | batch p50 83.4 p99 110 | burst-large p50 59.4 p99 148 (already done)
+  rust    cpu  25%  1.134 ms/req  rss 57/77 MB (cgroup 74)  fail 0 drop 0  || small p50 51.7 p99 87 | large p50 58.3 p99 93 | batch p50 85.3 p99 125 | burst-large p50 59.2 p99 112 (already done)
+  ts      cpu  56%  2.575 ms/req  rss 213/272 MB (cgroup 225)  fail 0 drop 0  || small p50 64.2 p99 198 | large p50 77.0 p99 218 | batch p50 109.0 p99 270 | burst-large p50 103.1 p99 331 (already done)
+  ts-bun  cpu  28%  1.308 ms/req  rss 79/223 MB (cgroup 187)  fail 0 drop 0  || small p50 54.0 p99 101 | large p50 64.0 p99 117 | batch p50 90.1 p99 137 | burst-large p50 63.7 p99 140 (already done)
+rep 3 order: ts ts-bun go rust
+  ts      cpu  57%  2.609 ms/req  rss 219/274 MB (cgroup 228)  fail 0 drop 0  || small p50 66.4 p99 215 | large p50 75.1 p99 256 | batch p50 112.0 p99 290 | burst-large p50 113.2 p99 351 (already done)
+  ts-bun  cpu  31%  1.411 ms/req  rss 79/218 MB (cgroup 182)  fail 0 drop 0  || small p50 57.7 p99 121 | large p50 66.7 p99 139 | batch p50 93.4 p99 151 | burst-large p50 70.6 p99 175 (already done)
+  go      cpu  35%  1.611 ms/req  rss 75/106 MB (cgroup 101)  fail 0 drop 0  || small p50 61.1 p99 165 | large p50 70.7 p99 172 | batch p50 97.7 p99 223 | burst-large p50 73.8 p99 282 (already done)
+  rust    cpu  26%  1.197 ms/req  rss 59/81 MB (cgroup 78)  fail 0 drop 0  || small p50 53.7 p99 99 | large p50 62.4 p99 109 | batch p50 87.3 p99 134 | burst-large p50 62.4 p99 169 (already done)
+rep 4 order: ts go rust ts-bun
+  ts      cpu  52%  2.417 ms/req  rss 213/253 MB (cgroup 207)  fail 0 drop 0  || small p50 60.1 p99 151 | large p50 69.7 p99 158 | batch p50 101.4 p99 205 | burst-large p50 87.2 p99 253
+  go      cpu  35%  1.596 ms/req  rss 73/102 MB (cgroup 95)  fail 0 drop 0  || small p50 57.4 p99 117 | large p50 65.6 p99 116 | batch p50 97.7 p99 157 | burst-large p50 69.0 p99 182
+  rust    cpu  27%  1.240 ms/req  rss 56/78 MB (cgroup 76)  fail 0 drop 0  || small p50 55.2 p99 107 | large p50 62.5 p99 116 | batch p50 88.5 p99 148 | burst-large p50 64.1 p99 181
+  ts-bun  cpu  29%  1.333 ms/req  rss 76/204 MB (cgroup 170)  fail 0 drop 0  || small p50 54.3 p99 104 | large p50 65.5 p99 110 | batch p50 89.7 p99 148 | burst-large p50 64.3 p99 155
+rep 5 order: ts ts-bun go rust
+  ts      cpu  54%  2.490 ms/req  rss 211/275 MB (cgroup 230)  fail 0 drop 0  || small p50 62.0 p99 186 | large p50 74.7 p99 205 | batch p50 106.7 p99 283 | burst-large p50 100.0 p99 323
+  ts-bun  cpu  31%  1.415 ms/req  rss 76/265 MB (cgroup 232)  fail 0 drop 0  || small p50 58.5 p99 152 | large p50 67.9 p99 144 | batch p50 95.6 p99 197 | burst-large p50 75.2 p99 208
+  go      cpu  34%  1.570 ms/req  rss 74/100 MB (cgroup 94)  fail 0 drop 0  || small p50 56.8 p99 111 | large p50 64.8 p99 125 | batch p50 96.8 p99 154 | burst-large p50 66.7 p99 196
+  rust    cpu  22%  1.024 ms/req  rss 55/73 MB (cgroup 71)  fail 0 drop 0  || small p50 50.6 p99 81 | large p50 56.9 p99 87 | batch p50 80.6 p99 108 | burst-large p50 57.3 p99 109
+rep 6 order: go ts rust ts-bun
+  go      cpu  31%  1.430 ms/req  rss 70/105 MB (cgroup 99)  fail 0 drop 0  || small p50 52.0 p99 92 | large p50 59.0 p99 102 | batch p50 80.4 p99 124 | burst-large p50 61.8 p99 147
+  ts      cpu  49%  2.277 ms/req  rss 216/247 MB (cgroup 200)  fail 0 drop 0  || small p50 57.7 p99 141 | large p50 67.2 p99 159 | batch p50 96.3 p99 182 | burst-large p50 82.0 p99 222
+  rust    cpu  25%  1.148 ms/req  rss 58/78 MB (cgroup 77)  fail 0 drop 0  || small p50 52.2 p99 86 | large p50 58.4 p99 95 | batch p50 83.7 p99 107 | burst-large p50 59.9 p99 146
+  ts-bun  cpu  26%  1.217 ms/req  rss 75/229 MB (cgroup 196)  fail 0 drop 0  || small p50 52.0 p99 92 | large p50 60.6 p99 99 | batch p50 87.2 p99 122 | burst-large p50 62.4 p99 133
+done: results/fair/prodlike
 
-##### prodlike r3 — 14:20:22
-config {"LABEL":"v3/prodlike-r3","DURATION":180,"MIX":{"small":300,"large":10,"batch":3},"BURSTS":[{"scenario":"large","rate":60,"seconds":15,"every":60}],"LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"CONNECTIONS":"512","REPEATS":1,"LANGS":["ts","ts-bun","go","rust"],"SEED":"2003","cpus":1,"memory":"2g"}
-order #1: go ts rust ts-bun
-go      rep 1: peakRSS 175 MB, cgroup 183 MB, median 99 MB, cpu 34%, throttled 172 ms, threads 7 || small: p50 60 p99 675 fail 0/108000 | large: p50 67 p99 688 fail 0/6300 | batch: p50 87 p99 831 fail 0/1080 | burst-large: p50 122 p99 1143 fail 0/2700
-ts      rep 1: peakRSS 1257 MB, cgroup 1261 MB, median 240 MB, cpu 70%, throttled 23797 ms, threads 11 || small: p50 82 p99 4572 fail 0/108000 | large: p50 92 p99 3529 fail 0/6300 | batch: p50 133 p99 10934 fail 0/1080 | burst-large: p50 58 p99 136 fail 0/2700
-rust    rep 1: peakRSS 96 MB, cgroup 101 MB, median 69 MB, cpu 20%, throttled 2 ms, threads 2 || small: p50 56 p99 123 fail 0/108000 | large: p50 64 p99 133 fail 0/6300 | batch: p50 82 p99 152 fail 0/1080 | burst-large: p50 68 p99 145 fail 0/2700
-ts-bun  rep 1: peakRSS 324 MB, cgroup 335 MB, median 74 MB, cpu 23%, throttled 29 ms, threads 6 || small: p50 55 p99 442 fail 0/108000 | large: p50 62 p99 445 fail 0/6300 | batch: p50 79 p99 509 fail 0/1080 | burst-large: p50 55 p99 78 fail 0/2700
-wrote results/v3/prodlike-r3/summary.json
+##### lowmem (512 MB) — 20:52:43
+config {"LABEL":"fair/lowmem","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":14,"WARMUP":15,"DURATION":150,"MIX":[{"payload":"small","rate":200},{"payload":"large","rate":6},{"payload":"batch","rate":2}],"BURSTS":[{"payload":"large","rate":40,"seconds":15,"every":50}],"DEPS":"proxy","LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"MEMORY":"512m","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: rust ts ts-bun go
+  rust    cpu  23%  1.078 ms/req  rss 57/78 MB (cgroup 75)  fail 0 drop 0  || small p50 50.8 p99 81 | large p50 57.7 p99 92 | batch p50 82.1 p99 104 | burst-large p50 58.7 p99 106 (already done)
+  ts      cpu  65%  2.999 ms/req  rss 196/268 MB (cgroup 224)  fail 0 drop 0  || small p50 70.3 p99 350 | large p50 77.6 p99 392 | batch p50 124.3 p99 359 | burst-large p50 167.3 p99 578 (already done)
+  ts-bun  cpu  28%  1.276 ms/req  rss 77/225 MB (cgroup 189)  fail 0 drop 0  || small p50 53.0 p99 94 | large p50 62.0 p99 104 | batch p50 88.9 p99 137 | burst-large p50 62.0 p99 144 (already done)
+  go      cpu  32%  1.498 ms/req  rss 71/106 MB (cgroup 99)  fail 0 drop 0  || small p50 53.9 p99 100 | large p50 62.4 p99 109 | batch p50 90.5 p99 129 | burst-large p50 62.7 p99 174 (already done)
+rep 2 order: ts-bun rust go ts
+  ts-bun  cpu  30%  1.371 ms/req  rss 77/216 MB (cgroup 180)  fail 0 drop 0  || small p50 55.4 p99 111 | large p50 65.1 p99 124 | batch p50 92.3 p99 148 | burst-large p50 67.1 p99 159 (already done)
+  rust    cpu  26%  1.215 ms/req  rss 59/83 MB (cgroup 81)  fail 0 drop 0  || small p50 54.1 p99 106 | large p50 59.9 p99 107 | batch p50 86.8 p99 120 | burst-large p50 62.8 p99 216 (already done)
+  go      cpu  34%  1.552 ms/req  rss 73/104 MB (cgroup 98)  fail 0 drop 0  || small p50 56.5 p99 202 | large p50 63.6 p99 182 | batch p50 86.2 p99 249 | burst-large p50 69.2 p99 292 (already done)
+  ts      cpu  67%  3.079 ms/req  rss 220/322 MB (cgroup 278)  fail 0 drop 0  || small p50 80.4 p99 737 | large p50 90.0 p99 777 | batch p50 128.9 p99 782 | burst-large p50 215.4 p99 1102 (already done)
+rep 3 order: ts rust ts-bun go
+  ts      cpu  66%  3.063 ms/req  rss 220/295 MB (cgroup 251)  fail 0 drop 0  || small p50 78.4 p99 591 | large p50 87.0 p99 695 | batch p50 126.6 p99 690 | burst-large p50 229.6 p99 808 (already done)
+  rust    cpu  26%  1.220 ms/req  rss 58/77 MB (cgroup 75)  fail 0 drop 0  || small p50 55.3 p99 102 | large p50 63.5 p99 119 | batch p50 89.7 p99 139 | burst-large p50 64.7 p99 157 (already done)
+  ts-bun  cpu  30%  1.388 ms/req  rss 76/227 MB (cgroup 213)  fail 0 drop 0  || small p50 56.3 p99 124 | large p50 65.7 p99 145 | batch p50 93.8 p99 165 | burst-large p50 68.3 p99 196 (already done)
+  go      cpu  33%  1.533 ms/req  rss 71/100 MB (cgroup 105)  fail 0 drop 0  || small p50 54.9 p99 105 | large p50 61.8 p99 107 | batch p50 85.7 p99 143 | burst-large p50 64.9 p99 157 (already done)
+done: results/fair/lowmem
 
-##### done — 14:32:51
+##### inflight — 20:52:44
+config {"LABEL":"fair/inflight","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":15,"WARMUP":10,"DURATION":90,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"proxy","LAT":{"s3":[2000,0],"pg":[0,1],"redis":[0,0]},"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: rust ts go ts-bun
+  rust    cpu  23%  5.830 ms/req  rss 155/160 MB (cgroup 163)  fail 0 drop 0  || large p50 2014.6 p99 2036 (already done)
+  ts      cpu  38%  9.878 ms/req  rss 529/561 MB (cgroup 564)  fail 0 drop 0  || large p50 2018.1 p99 2068 (already done)
+  go      cpu  21%  5.343 ms/req  rss 199/205 MB (cgroup 195)  fail 0 drop 0  || large p50 2012.5 p99 2031 (already done)
+  ts-bun  cpu  29%  7.408 ms/req  rss 504/740 MB (cgroup 705)  fail 0 drop 0  || large p50 2015.3 p99 2036 (already done)
+rep 2 order: go ts ts-bun rust
+  go      cpu  22%  5.627 ms/req  rss 198/206 MB (cgroup 197)  fail 0 drop 0  || large p50 2014.2 p99 2035 (already done)
+  ts      cpu  39%  9.995 ms/req  rss 519/559 MB (cgroup 511)  fail 0 drop 0  || large p50 2019.6 p99 2073 (already done)
+  ts-bun  cpu  28%  7.292 ms/req  rss 511/751 MB (cgroup 716)  fail 0 drop 0  || large p50 2015.3 p99 2037 (already done)
+  rust    cpu  23%  5.904 ms/req  rss 154/160 MB (cgroup 156)  fail 0 drop 0  || large p50 2015.3 p99 2038 (already done)
+rep 3 order: ts-bun rust ts go
+  ts-bun  cpu  28%  7.324 ms/req  rss 508/781 MB (cgroup 746)  fail 0 drop 0  || large p50 2015.5 p99 2038 (already done)
+  rust    cpu  23%  5.921 ms/req  rss 154/161 MB (cgroup 156)  fail 0 drop 0  || large p50 2015.7 p99 2046 (already done)
+  ts      cpu  38%  9.845 ms/req  rss 519/555 MB (cgroup 507)  fail 0 drop 0  || large p50 2018.1 p99 2071 (already done)
+  go      cpu  18%  4.781 ms/req  rss 198/204 MB (cgroup 195)  fail 0 drop 0  || large p50 2009.8 p99 2020 (already done)
+done: results/fair/inflight
+
+##### done — 20:52:44
+######## pass: 10 repeats — 2026-11-28 20:52:44
+ Container mailbench-postgres-1 Running 
+ Container mailbench-s3-1 Running 
+ Container mailbench-redis-1 Running 
+ Container mailbench-postgres-1 Waiting 
+ Container mailbench-s3-1 Waiting 
+ Container mailbench-redis-1 Waiting 
+ Container mailbench-s3-1 Healthy 
+ Container mailbench-postgres-1 Healthy 
+ Container mailbench-redis-1 Healthy 
+
+##### main small at 500 req/s — 20:52:45
+config {"LABEL":"fair/main-small","LANGS":["ts","ts-bun","go","rust"],"REPS":10,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"small","rate":500}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  39%  0.803 ms/req  rss 72/75 MB (cgroup 67)  fail 0 drop 0  || small p50 3.4 p99 18 (already done)
+  rust    cpu  31%  0.634 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 3.2 p99 18 (already done)
+  ts-bun  cpu  28%  0.576 ms/req  rss 57/62 MB (cgroup 25)  fail 0 drop 0  || small p50 2.3 p99 12 (already done)
+  ts      cpu  57%  1.187 ms/req  rss 162/164 MB (cgroup 116)  fail 0 drop 0  || small p50 4.4 p99 55 (already done)
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  31%  0.635 ms/req  rss 57/63 MB (cgroup 26)  fail 0 drop 0  || small p50 3.1 p99 15 (already done)
+  rust    cpu  29%  0.588 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 2.5 p99 14 (already done)
+  ts      cpu  53%  1.073 ms/req  rss 164/168 MB (cgroup 119)  fail 0 drop 0  || small p50 2.5 p99 45 (already done)
+  go      cpu  35%  0.723 ms/req  rss 72/75 MB (cgroup 68)  fail 0 drop 0  || small p50 2.4 p99 13 (already done)
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  30%  0.628 ms/req  rss 58/63 MB (cgroup 26)  fail 0 drop 0  || small p50 3.1 p99 19 (already done)
+  rust    cpu  32%  0.668 ms/req  rss 40/40 MB (cgroup 38)  fail 0 drop 0  || small p50 4.6 p99 44 (already done)
+  go      cpu  40%  0.837 ms/req  rss 72/76 MB (cgroup 68)  fail 0 drop 0  || small p50 5.0 p99 29 (already done)
+  ts      cpu  60%  1.244 ms/req  rss 163/165 MB (cgroup 118)  fail 0 drop 0  || small p50 5.2 p99 57 (already done)
+rep 4 order: ts-bun rust ts go
+  ts-bun  cpu  25%  0.501 ms/req  rss 54/60 MB (cgroup 26)  fail 0 drop 0  || small p50 1.6 p99 10 (already done)
+  rust    cpu  29%  0.582 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 2.5 p99 13 (already done)
+  ts      cpu  60%  1.238 ms/req  rss 162/166 MB (cgroup 118)  fail 0 drop 0  || small p50 5.7 p99 58 (already done)
+  go      cpu  40%  0.838 ms/req  rss 70/89 MB (cgroup 82)  fail 0 drop 0  || small p50 5.1 p99 52 (already done)
+rep 5 order: rust ts-bun go ts
+  rust    cpu  32%  0.670 ms/req  rss 41/41 MB (cgroup 39)  fail 0 drop 0  || small p50 8.6 p99 72 (already done)
+  ts-bun  cpu  34%  0.701 ms/req  rss 57/63 MB (cgroup 29)  fail 0 drop 0  || small p50 8.0 p99 63 (already done)
+  go      cpu  39%  0.815 ms/req  rss 74/79 MB (cgroup 72)  fail 0 drop 0  || small p50 9.1 p99 80 (already done)
+  ts      cpu  59%  1.217 ms/req  rss 168/186 MB (cgroup 139)  fail 0 drop 0  || small p50 10.0 p99 110 (already done)
+rep 6 order: ts-bun rust ts go
+  ts-bun  cpu  31%  0.641 ms/req  rss 55/62 MB (cgroup 28)  fail 0 drop 0  || small p50 3.4 p99 18 (already done)
+  rust    cpu  32%  0.661 ms/req  rss 40/39 MB (cgroup 38)  fail 0 drop 0  || small p50 4.0 p99 18 (already done)
+  ts      cpu  58%  1.198 ms/req  rss 164/168 MB (cgroup 120)  fail 0 drop 0  || small p50 5.0 p99 53 (already done)
+  go      cpu  39%  0.814 ms/req  rss 71/76 MB (cgroup 68)  fail 0 drop 0  || small p50 4.3 p99 30 (already done)
+rep 7 order: ts-bun rust go ts
+  ts-bun  cpu  26%  0.544 ms/req  rss 54/58 MB (cgroup 24)  fail 0 drop 0  || small p50 2.0 p99 11
+  rust    cpu  28%  0.579 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 2.4 p99 11
+  go      cpu  35%  0.714 ms/req  rss 72/75 MB (cgroup 68)  fail 0 drop 0  || small p50 2.3 p99 12
+  ts      cpu  56%  1.166 ms/req  rss 163/167 MB (cgroup 119)  fail 0 drop 0  || small p50 3.9 p99 54
+rep 8 order: rust ts-bun ts go
+  rust    cpu  27%  0.562 ms/req  rss 39/39 MB (cgroup 38)  fail 0 drop 0  || small p50 2.2 p99 11
+  ts-bun  cpu  28%  0.580 ms/req  rss 54/59 MB (cgroup 25)  fail 0 drop 0  || small p50 2.4 p99 12
+  ts      cpu  56%  1.148 ms/req  rss 163/166 MB (cgroup 117)  fail 0 drop 0  || small p50 3.6 p99 52
+  go      cpu  34%  0.706 ms/req  rss 70/74 MB (cgroup 66)  fail 0 drop 0  || small p50 2.1 p99 12
+rep 9 order: ts-bun rust go ts
+  ts-bun  cpu  27%  0.549 ms/req  rss 54/60 MB (cgroup 25)  fail 0 drop 0  || small p50 2.1 p99 11
+  rust    cpu  27%  0.558 ms/req  rss 41/41 MB (cgroup 39)  fail 0 drop 0  || small p50 2.1 p99 12
+  go      cpu  29%  0.590 ms/req  rss 71/75 MB (cgroup 67)  fail 0 drop 0  || small p50 1.4 p99 8
+  ts      cpu  50%  1.018 ms/req  rss 165/169 MB (cgroup 121)  fail 0 drop 0  || small p50 2.1 p99 42
+rep 10 order: ts-bun rust ts go
+  ts-bun  cpu  24%  0.499 ms/req  rss 53/59 MB (cgroup 25)  fail 0 drop 0  || small p50 1.6 p99 10
+  rust    cpu  29%  0.597 ms/req  rss 40/40 MB (cgroup 39)  fail 0 drop 0  || small p50 2.5 p99 12
+  ts      cpu  58%  1.200 ms/req  rss 164/168 MB (cgroup 119)  fail 0 drop 0  || small p50 4.7 p99 57
+  go      cpu  40%  0.834 ms/req  rss 71/74 MB (cgroup 67)  fail 0 drop 0  || small p50 4.1 p99 17
+done: results/fair/main-small
+
+##### main large at 40 req/s — 21:13:18
+config {"LABEL":"fair/main-large","LANGS":["ts","ts-bun","go","rust"],"REPS":10,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  26%  6.512 ms/req  rss 24/28 MB (cgroup 17)  fail 0 drop 0  || large p50 11.6 p99 34 (already done)
+  rust    cpu  20%  5.052 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 27 (already done)
+  ts-bun  cpu  28%  7.239 ms/req  rss 99/113 MB (cgroup 73)  fail 0 drop 0  || large p50 13.3 p99 35 (already done)
+  ts      cpu  46%  11.582 ms/req  rss 214/225 MB (cgroup 173)  fail 0 drop 0  || large p50 15.7 p99 60 (already done)
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  29%  7.414 ms/req  rss 99/113 MB (cgroup 73)  fail 0 drop 0  || large p50 14.4 p99 55 (already done)
+  rust    cpu  20%  5.174 ms/req  rss 11/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.4 p99 33 (already done)
+  ts      cpu  40%  10.134 ms/req  rss 188/197 MB (cgroup 145)  fail 0 drop 0  || large p50 12.4 p99 40 (already done)
+  go      cpu  26%  6.576 ms/req  rss 24/27 MB (cgroup 16)  fail 0 drop 0  || large p50 11.4 p99 26 (already done)
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  28%  7.242 ms/req  rss 100/110 MB (cgroup 70)  fail 0 drop 0  || large p50 13.3 p99 36 (already done)
+  rust    cpu  21%  5.340 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 12.2 p99 37 (already done)
+  go      cpu  27%  6.966 ms/req  rss 24/28 MB (cgroup 16)  fail 0 drop 0  || large p50 13.6 p99 43 (already done)
+  ts      cpu  45%  11.406 ms/req  rss 198/208 MB (cgroup 156)  fail 0 drop 0  || large p50 14.8 p99 60 (already done)
+rep 4 order: ts-bun rust ts go
+  ts-bun  cpu  28%  7.048 ms/req  rss 97/109 MB (cgroup 72)  fail 0 drop 0  || large p50 12.5 p99 29 (already done)
+  rust    cpu  19%  4.893 ms/req  rss 11/15 MB (cgroup 9)  fail 0 drop 0  || large p50 9.9 p99 21 (already done)
+  ts      cpu  44%  11.187 ms/req  rss 194/206 MB (cgroup 155)  fail 0 drop 0  || large p50 14.2 p99 49 (already done)
+  go      cpu  26%  6.617 ms/req  rss 23/26 MB (cgroup 16)  fail 0 drop 0  || large p50 12.0 p99 27 (already done)
+rep 5 order: rust ts-bun go ts
+  rust    cpu  20%  5.214 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.4 p99 30 (already done)
+  ts-bun  cpu  28%  7.116 ms/req  rss 97/111 MB (cgroup 74)  fail 0 drop 0  || large p50 12.5 p99 32 (already done)
+  go      cpu  26%  6.557 ms/req  rss 23/27 MB (cgroup 16)  fail 0 drop 0  || large p50 11.4 p99 27 (already done)
+  ts      cpu  44%  11.144 ms/req  rss 188/207 MB (cgroup 155)  fail 0 drop 0  || large p50 13.7 p99 52 (already done)
+rep 6 order: ts-bun rust ts go
+  ts-bun  cpu  26%  6.554 ms/req  rss 95/105 MB (cgroup 68)  fail 0 drop 0  || large p50 10.5 p99 20 (already done)
+  rust    cpu  19%  4.928 ms/req  rss 11/15 MB (cgroup 9)  fail 0 drop 0  || large p50 9.9 p99 19 (already done)
+  ts      cpu  43%  10.956 ms/req  rss 191/201 MB (cgroup 149)  fail 0 drop 0  || large p50 13.4 p99 48 (already done)
+  go      cpu  25%  6.351 ms/req  rss 23/26 MB (cgroup 15)  fail 0 drop 0  || large p50 10.9 p99 21 (already done)
+rep 7 order: ts-bun rust go ts
+  ts-bun  cpu  28%  7.117 ms/req  rss 94/109 MB (cgroup 72)  fail 0 drop 0  || large p50 12.4 p99 26
+  rust    cpu  20%  5.074 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.9 p99 22
+  go      cpu  25%  6.387 ms/req  rss 23/27 MB (cgroup 16)  fail 0 drop 0  || large p50 11.1 p99 22
+  ts      cpu  40%  10.201 ms/req  rss 190/198 MB (cgroup 147)  fail 0 drop 0  || large p50 10.7 p99 38
+rep 8 order: rust ts-bun ts go
+  rust    cpu  17%  4.385 ms/req  rss 10/13 MB (cgroup 8)  fail 0 drop 0  || large p50 8.0 p99 14
+  ts-bun  cpu  25%  6.370 ms/req  rss 94/109 MB (cgroup 72)  fail 0 drop 0  || large p50 10.0 p99 17
+  ts      cpu  40%  10.089 ms/req  rss 188/198 MB (cgroup 147)  fail 0 drop 0  || large p50 10.9 p99 36
+  go      cpu  24%  6.013 ms/req  rss 23/26 MB (cgroup 15)  fail 0 drop 0  || large p50 9.7 p99 19
+rep 9 order: ts-bun rust go ts
+  ts-bun  cpu  27%  6.902 ms/req  rss 97/110 MB (cgroup 73)  fail 0 drop 0  || large p50 11.6 p99 24
+  rust    cpu  19%  4.927 ms/req  rss 12/15 MB (cgroup 9)  fail 0 drop 0  || large p50 10.1 p99 21
+  go      cpu  25%  6.262 ms/req  rss 23/26 MB (cgroup 15)  fail 0 drop 0  || large p50 10.7 p99 22
+  ts      cpu  41%  10.312 ms/req  rss 188/197 MB (cgroup 145)  fail 0 drop 0  || large p50 11.1 p99 38
+rep 10 order: ts-bun rust ts go
+  ts-bun  cpu  26%  6.694 ms/req  rss 96/108 MB (cgroup 71)  fail 0 drop 0  || large p50 10.8 p99 21
+  rust    cpu  20%  5.000 ms/req  rss 11/15 MB (cgroup 9)  fail 0 drop 0  || large p50 10.2 p99 20
+  ts      cpu  39%  10.036 ms/req  rss 188/203 MB (cgroup 151)  fail 0 drop 0  || large p50 11.8 p99 43
+  go      cpu  23%  5.970 ms/req  rss 23/27 MB (cgroup 16)  fail 0 drop 0  || large p50 9.4 p99 20
+done: results/fair/main-large
+
+##### main batch at 16 req/s — 21:33:25
+config {"LABEL":"fair/main-batch","LANGS":["ts","ts-bun","go","rust"],"REPS":10,"SEED":11,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"batch","rate":16}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go rust ts-bun ts
+  go      cpu  22%  14.077 ms/req  rss 29/33 MB (cgroup 22)  fail 0 drop 0  || batch p50 19.5 p99 41 (already done)
+  rust    cpu  13%  8.275 ms/req  rss 25/26 MB (cgroup 20)  fail 0 drop 0  || batch p50 17.6 p99 44 (already done)
+  ts-bun  cpu  13%  8.156 ms/req  rss 65/77 MB (cgroup 37)  fail 0 drop 0  || batch p50 16.6 p99 41 (already done)
+  ts      cpu  41%  25.886 ms/req  rss 163/171 MB (cgroup 120)  fail 0 drop 0  || batch p50 30.6 p99 102 (already done)
+rep 2 order: ts-bun rust ts go
+  ts-bun  cpu  13%  8.321 ms/req  rss 66/76 MB (cgroup 36)  fail 0 drop 0  || batch p50 18.7 p99 49 (already done)
+  rust    cpu  13%  8.582 ms/req  rss 25/26 MB (cgroup 20)  fail 0 drop 0  || batch p50 18.9 p99 51 (already done)
+  ts      cpu  41%  26.015 ms/req  rss 159/161 MB (cgroup 109)  fail 0 drop 0  || batch p50 33.2 p99 102 (already done)
+  go      cpu  23%  14.348 ms/req  rss 28/33 MB (cgroup 22)  fail 0 drop 0  || batch p50 19.7 p99 50 (already done)
+rep 3 order: ts-bun rust go ts
+  ts-bun  cpu  13%  8.153 ms/req  rss 65/76 MB (cgroup 36)  fail 0 drop 0  || batch p50 16.4 p99 46 (already done)
+  rust    cpu  12%  7.452 ms/req  rss 25/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 14.8 p99 31 (already done)
+  go      cpu  20%  12.450 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 15.0 p99 34 (already done)
+  ts      cpu  37%  23.826 ms/req  rss 159/162 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.1 p99 87 (already done)
+rep 4 order: ts-bun rust ts go
+  ts-bun  cpu  11%  6.989 ms/req  rss 63/74 MB (cgroup 37)  fail 0 drop 0  || batch p50 12.3 p99 28 (already done)
+  rust    cpu  12%  7.502 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 15.3 p99 33 (already done)
+  ts      cpu  37%  23.492 ms/req  rss 160/165 MB (cgroup 114)  fail 0 drop 0  || batch p50 25.2 p99 85 (already done)
+  go      cpu  21%  13.263 ms/req  rss 27/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 17.1 p99 40 (already done)
+rep 5 order: rust ts-bun go ts
+  rust    cpu  12%  7.884 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 16.1 p99 38 (already done)
+  ts-bun  cpu  12%  7.822 ms/req  rss 64/74 MB (cgroup 37)  fail 0 drop 0  || batch p50 15.4 p99 38 (already done)
+  go      cpu  22%  13.773 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 18.1 p99 41 (already done)
+  ts      cpu  38%  24.404 ms/req  rss 160/164 MB (cgroup 113)  fail 0 drop 0  || batch p50 28.0 p99 94 (already done)
+rep 6 order: ts-bun rust ts go
+  ts-bun  cpu  12%  7.769 ms/req  rss 63/75 MB (cgroup 38)  fail 0 drop 0  || batch p50 15.5 p99 35 (already done)
+  rust    cpu  12%  7.614 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 15.2 p99 35 (already done)
+  ts      cpu  38%  24.278 ms/req  rss 160/161 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.4 p99 87 (already done)
+  go      cpu  21%  13.459 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 17.7 p99 40 (already done)
+rep 7 order: ts-bun rust go ts
+  ts-bun  cpu  12%  7.395 ms/req  rss 64/73 MB (cgroup 36)  fail 0 drop 0  || batch p50 14.2 p99 32
+  rust    cpu  11%  6.893 ms/req  rss 24/24 MB (cgroup 19)  fail 0 drop 0  || batch p50 13.2 p99 30
+  go      cpu  19%  12.350 ms/req  rss 27/33 MB (cgroup 22)  fail 0 drop 0  || batch p50 15.1 p99 31
+  ts      cpu  34%  21.304 ms/req  rss 161/170 MB (cgroup 119)  fail 0 drop 0  || batch p50 22.0 p99 78
+rep 8 order: rust ts-bun ts go
+  rust    cpu  10%  6.407 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 12.0 p99 25
+  ts-bun  cpu  11%  6.733 ms/req  rss 63/75 MB (cgroup 37)  fail 0 drop 0  || batch p50 12.0 p99 26
+  ts      cpu  32%  20.347 ms/req  rss 159/162 MB (cgroup 110)  fail 0 drop 0  || batch p50 21.0 p99 68
+  go      cpu  19%  12.113 ms/req  rss 27/32 MB (cgroup 22)  fail 0 drop 0  || batch p50 14.6 p99 32
+rep 9 order: ts-bun rust go ts
+  ts-bun  cpu  11%  7.242 ms/req  rss 62/75 MB (cgroup 38)  fail 0 drop 0  || batch p50 13.4 p99 32
+  rust    cpu  12%  7.381 ms/req  rss 24/25 MB (cgroup 19)  fail 0 drop 0  || batch p50 14.9 p99 34
+  go      cpu  19%  12.232 ms/req  rss 27/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 15.0 p99 34
+  ts      cpu  35%  22.109 ms/req  rss 159/161 MB (cgroup 109)  fail 0 drop 0  || batch p50 22.9 p99 84
+rep 10 order: ts-bun rust ts go
+  ts-bun  cpu  10%  6.563 ms/req  rss 64/73 MB (cgroup 36)  fail 0 drop 0  || batch p50 11.5 p99 25
+  rust    cpu  11%  7.273 ms/req  rss 24/25 MB (cgroup 20)  fail 0 drop 0  || batch p50 14.2 p99 32
+  ts      cpu  37%  23.552 ms/req  rss 159/163 MB (cgroup 112)  fail 0 drop 0  || batch p50 26.5 p99 86
+  go      cpu  19%  12.286 ms/req  rss 27/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 15.2 p99 33
+done: results/fair/main-batch
+
+##### sdk-default integrity small at 500 req/s — 21:53:41
+config {"LABEL":"fair/sdk-small","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"small","rate":500}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  37%  0.769 ms/req  rss 79/83 MB (cgroup 90)  fail 0 drop 0  || small p50 2.9 p99 16 (already done)
+  ts      cpu  58%  1.194 ms/req  rss 167/168 MB (cgroup 154)  fail 0 drop 0  || small p50 4.3 p99 51 (already done)
+  rust    cpu  30%  0.631 ms/req  rss 39/39 MB (cgroup 38)  fail 0 drop 0  || small p50 3.1 p99 13 (already done)
+rep 2 order: ts rust go
+  ts      cpu  60%  1.252 ms/req  rss 170/173 MB (cgroup 125)  fail 0 drop 0  || small p50 5.2 p99 56 (already done)
+  rust    cpu  31%  0.651 ms/req  rss 39/39 MB (cgroup 38)  fail 0 drop 0  || small p50 3.4 p99 13 (already done)
+  go      cpu  38%  0.790 ms/req  rss 70/74 MB (cgroup 67)  fail 0 drop 0  || small p50 3.2 p99 15 (already done)
+rep 3 order: go ts rust
+  go      cpu  39%  0.799 ms/req  rss 72/75 MB (cgroup 68)  fail 0 drop 0  || small p50 3.4 p99 19 (already done)
+  ts      cpu  58%  1.173 ms/req  rss 166/171 MB (cgroup 122)  fail 0 drop 0  || small p50 3.9 p99 55 (already done)
+  rust    cpu  31%  0.633 ms/req  rss 40/40 MB (cgroup 38)  fail 0 drop 0  || small p50 3.1 p99 13 (already done)
+done: results/fair/sdk-small
+
+##### sdk-default integrity large at 40 req/s — 21:53:41
+config {"LABEL":"fair/sdk-large","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  28%  7.107 ms/req  rss 23/27 MB (cgroup 16)  fail 0 drop 0  || large p50 13.4 p99 36 (already done)
+  ts      cpu  48%  12.138 ms/req  rss 194/205 MB (cgroup 153)  fail 0 drop 0  || large p50 16.7 p99 61 (already done)
+  rust    cpu  21%  5.325 ms/req  rss 11/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 23 (already done)
+rep 2 order: ts rust go
+  ts      cpu  48%  12.143 ms/req  rss 201/212 MB (cgroup 161)  fail 0 drop 0  || large p50 15.7 p99 58 (already done)
+  rust    cpu  20%  5.263 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 11.0 p99 25 (already done)
+  go      cpu  28%  7.017 ms/req  rss 23/26 MB (cgroup 16)  fail 0 drop 0  || large p50 13.3 p99 31 (already done)
+rep 3 order: go ts rust
+  go      cpu  29%  7.372 ms/req  rss 24/28 MB (cgroup 17)  fail 0 drop 0  || large p50 14.7 p99 42 (already done)
+  ts      cpu  47%  12.033 ms/req  rss 198/209 MB (cgroup 157)  fail 0 drop 0  || large p50 16.5 p99 63 (already done)
+  rust    cpu  21%  5.221 ms/req  rss 12/16 MB (cgroup 10)  fail 0 drop 0  || large p50 10.8 p99 20 (already done)
+done: results/fair/sdk-large
+
+##### sdk-default integrity batch at 16 req/s — 21:53:41
+config {"LABEL":"fair/sdk-batch","LANGS":["ts","go","rust"],"REPS":3,"SEED":12,"WARMUP":10,"DURATION":60,"MIX":[{"payload":"batch","rate":16}],"BURSTS":[],"DEPS":"direct","LAT":null,"MEMORY":"2g","S3_INTEGRITY":"sdk","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: go ts rust
+  go      cpu  23%  14.539 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 19.4 p99 69 (already done)
+  ts      cpu  39%  25.082 ms/req  rss 159/162 MB (cgroup 110)  fail 0 drop 0  || batch p50 27.2 p99 94 (already done)
+  rust    cpu  12%  7.858 ms/req  rss 22/23 MB (cgroup 18)  fail 0 drop 0  || batch p50 16.4 p99 36 (already done)
+rep 2 order: ts rust go
+  ts      cpu  41%  25.902 ms/req  rss 161/162 MB (cgroup 111)  fail 0 drop 0  || batch p50 30.6 p99 100 (already done)
+  rust    cpu  13%  8.513 ms/req  rss 22/23 MB (cgroup 17)  fail 0 drop 0  || batch p50 18.5 p99 50 (already done)
+  go      cpu  24%  15.029 ms/req  rss 28/32 MB (cgroup 21)  fail 0 drop 0  || batch p50 23.0 p99 55 (already done)
+rep 3 order: go ts rust
+  go      cpu  22%  14.049 ms/req  rss 28/32 MB (cgroup 22)  fail 0 drop 0  || batch p50 18.5 p99 45 (already done)
+  ts      cpu  38%  24.334 ms/req  rss 160/161 MB (cgroup 110)  fail 0 drop 0  || batch p50 26.2 p99 93 (already done)
+  rust    cpu  12%  7.887 ms/req  rss 22/23 MB (cgroup 18)  fail 0 drop 0  || batch p50 15.6 p99 39 (already done)
+done: results/fair/sdk-batch
+
+##### prodlike — 21:53:41
+config {"LABEL":"fair/prodlike","LANGS":["ts","ts-bun","go","rust"],"REPS":10,"SEED":13,"WARMUP":15,"DURATION":150,"MIX":[{"payload":"small","rate":200},{"payload":"large","rate":6},{"payload":"batch","rate":2}],"BURSTS":[{"payload":"large","rate":40,"seconds":15,"every":50}],"DEPS":"proxy","LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: ts ts-bun go rust
+  ts      cpu  57%  2.636 ms/req  rss 214/277 MB (cgroup 232)  fail 0 drop 0  || small p50 66.7 p99 205 | large p50 74.9 p99 223 | batch p50 114.3 p99 284 | burst-large p50 114.2 p99 310 (already done)
+  ts-bun  cpu  32%  1.460 ms/req  rss 77/222 MB (cgroup 189)  fail 0 drop 0  || small p50 63.3 p99 160 | large p50 75.8 p99 158 | batch p50 106.6 p99 205 | burst-large p50 80.2 p99 229 (already done)
+  go      cpu  35%  1.597 ms/req  rss 75/104 MB (cgroup 98)  fail 0 drop 0  || small p50 58.2 p99 166 | large p50 69.1 p99 165 | batch p50 96.5 p99 245 | burst-large p50 69.7 p99 294 (already done)
+  rust    cpu  23%  1.058 ms/req  rss 58/78 MB (cgroup 76)  fail 0 drop 0  || small p50 50.8 p99 82 | large p50 57.0 p99 88 | batch p50 81.9 p99 114 | burst-large p50 58.0 p99 112 (already done)
+rep 2 order: go rust ts ts-bun
+  go      cpu  29%  1.327 ms/req  rss 71/96 MB (cgroup 89)  fail 0 drop 0  || small p50 50.5 p99 88 | large p50 58.3 p99 95 | batch p50 83.4 p99 110 | burst-large p50 59.4 p99 148 (already done)
+  rust    cpu  25%  1.134 ms/req  rss 57/77 MB (cgroup 74)  fail 0 drop 0  || small p50 51.7 p99 87 | large p50 58.3 p99 93 | batch p50 85.3 p99 125 | burst-large p50 59.2 p99 112 (already done)
+  ts      cpu  56%  2.575 ms/req  rss 213/272 MB (cgroup 225)  fail 0 drop 0  || small p50 64.2 p99 198 | large p50 77.0 p99 218 | batch p50 109.0 p99 270 | burst-large p50 103.1 p99 331 (already done)
+  ts-bun  cpu  28%  1.308 ms/req  rss 79/223 MB (cgroup 187)  fail 0 drop 0  || small p50 54.0 p99 101 | large p50 64.0 p99 117 | batch p50 90.1 p99 137 | burst-large p50 63.7 p99 140 (already done)
+rep 3 order: ts ts-bun go rust
+  ts      cpu  57%  2.609 ms/req  rss 219/274 MB (cgroup 228)  fail 0 drop 0  || small p50 66.4 p99 215 | large p50 75.1 p99 256 | batch p50 112.0 p99 290 | burst-large p50 113.2 p99 351 (already done)
+  ts-bun  cpu  31%  1.411 ms/req  rss 79/218 MB (cgroup 182)  fail 0 drop 0  || small p50 57.7 p99 121 | large p50 66.7 p99 139 | batch p50 93.4 p99 151 | burst-large p50 70.6 p99 175 (already done)
+  go      cpu  35%  1.611 ms/req  rss 75/106 MB (cgroup 101)  fail 0 drop 0  || small p50 61.1 p99 165 | large p50 70.7 p99 172 | batch p50 97.7 p99 223 | burst-large p50 73.8 p99 282 (already done)
+  rust    cpu  26%  1.197 ms/req  rss 59/81 MB (cgroup 78)  fail 0 drop 0  || small p50 53.7 p99 99 | large p50 62.4 p99 109 | batch p50 87.3 p99 134 | burst-large p50 62.4 p99 169 (already done)
+rep 4 order: ts go rust ts-bun
+  ts      cpu  52%  2.417 ms/req  rss 213/253 MB (cgroup 207)  fail 0 drop 0  || small p50 60.1 p99 151 | large p50 69.7 p99 158 | batch p50 101.4 p99 205 | burst-large p50 87.2 p99 253 (already done)
+  go      cpu  35%  1.596 ms/req  rss 73/102 MB (cgroup 95)  fail 0 drop 0  || small p50 57.4 p99 117 | large p50 65.6 p99 116 | batch p50 97.7 p99 157 | burst-large p50 69.0 p99 182 (already done)
+  rust    cpu  27%  1.240 ms/req  rss 56/78 MB (cgroup 76)  fail 0 drop 0  || small p50 55.2 p99 107 | large p50 62.5 p99 116 | batch p50 88.5 p99 148 | burst-large p50 64.1 p99 181 (already done)
+  ts-bun  cpu  29%  1.333 ms/req  rss 76/204 MB (cgroup 170)  fail 0 drop 0  || small p50 54.3 p99 104 | large p50 65.5 p99 110 | batch p50 89.7 p99 148 | burst-large p50 64.3 p99 155 (already done)
+rep 5 order: ts ts-bun go rust
+  ts      cpu  54%  2.490 ms/req  rss 211/275 MB (cgroup 230)  fail 0 drop 0  || small p50 62.0 p99 186 | large p50 74.7 p99 205 | batch p50 106.7 p99 283 | burst-large p50 100.0 p99 323 (already done)
+  ts-bun  cpu  31%  1.415 ms/req  rss 76/265 MB (cgroup 232)  fail 0 drop 0  || small p50 58.5 p99 152 | large p50 67.9 p99 144 | batch p50 95.6 p99 197 | burst-large p50 75.2 p99 208 (already done)
+  go      cpu  34%  1.570 ms/req  rss 74/100 MB (cgroup 94)  fail 0 drop 0  || small p50 56.8 p99 111 | large p50 64.8 p99 125 | batch p50 96.8 p99 154 | burst-large p50 66.7 p99 196 (already done)
+  rust    cpu  22%  1.024 ms/req  rss 55/73 MB (cgroup 71)  fail 0 drop 0  || small p50 50.6 p99 81 | large p50 56.9 p99 87 | batch p50 80.6 p99 108 | burst-large p50 57.3 p99 109 (already done)
+rep 6 order: go ts rust ts-bun
+  go      cpu  31%  1.430 ms/req  rss 70/105 MB (cgroup 99)  fail 0 drop 0  || small p50 52.0 p99 92 | large p50 59.0 p99 102 | batch p50 80.4 p99 124 | burst-large p50 61.8 p99 147 (already done)
+  ts      cpu  49%  2.277 ms/req  rss 216/247 MB (cgroup 200)  fail 0 drop 0  || small p50 57.7 p99 141 | large p50 67.2 p99 159 | batch p50 96.3 p99 182 | burst-large p50 82.0 p99 222 (already done)
+  rust    cpu  25%  1.148 ms/req  rss 58/78 MB (cgroup 77)  fail 0 drop 0  || small p50 52.2 p99 86 | large p50 58.4 p99 95 | batch p50 83.7 p99 107 | burst-large p50 59.9 p99 146 (already done)
+  ts-bun  cpu  26%  1.217 ms/req  rss 75/229 MB (cgroup 196)  fail 0 drop 0  || small p50 52.0 p99 92 | large p50 60.6 p99 99 | batch p50 87.2 p99 122 | burst-large p50 62.4 p99 133 (already done)
+rep 7 order: ts-bun ts go rust
+  ts-bun  cpu  26%  1.194 ms/req  rss 76/170 MB (cgroup 137)  fail 0 drop 0  || small p50 51.6 p99 86 | large p50 63.8 p99 98 | batch p50 83.4 p99 122 | burst-large p50 60.3 p99 119
+  ts      cpu  50%  2.298 ms/req  rss 197/252 MB (cgroup 205)  fail 0 drop 0  || small p50 57.9 p99 146 | large p50 68.9 p99 159 | batch p50 100.4 p99 213 | burst-large p50 80.5 p99 249
+  go      cpu  31%  1.418 ms/req  rss 75/97 MB (cgroup 90)  fail 0 drop 0  || small p50 52.4 p99 92 | large p50 61.8 p99 101 | batch p50 82.4 p99 115 | burst-large p50 63.0 p99 146
+  rust    cpu  22%  1.020 ms/req  rss 54/73 MB (cgroup 71)  fail 0 drop 0  || small p50 50.4 p99 79 | large p50 57.3 p99 85 | batch p50 81.2 p99 105 | burst-large p50 56.2 p99 106
+rep 8 order: go ts rust ts-bun
+  go      cpu  29%  1.360 ms/req  rss 71/98 MB (cgroup 91)  fail 0 drop 0  || small p50 51.5 p99 90 | large p50 58.8 p99 97 | batch p50 84.6 p99 130 | burst-large p50 60.7 p99 121
+  ts      cpu  56%  2.566 ms/req  rss 214/273 MB (cgroup 229)  fail 0 drop 0  || small p50 63.7 p99 193 | large p50 74.1 p99 216 | batch p50 105.3 p99 246 | burst-large p50 102.2 p99 298
+  rust    cpu  26%  1.179 ms/req  rss 54/75 MB (cgroup 74)  fail 0 drop 0  || small p50 53.3 p99 100 | large p50 62.4 p99 102 | batch p50 85.8 p99 134 | burst-large p50 62.0 p99 168
+  ts-bun  cpu  25%  1.168 ms/req  rss 74/153 MB (cgroup 120)  fail 0 drop 0  || small p50 51.1 p99 85 | large p50 58.7 p99 90 | batch p50 83.1 p99 127 | burst-large p50 60.7 p99 109
+rep 9 order: ts ts-bun go rust
+  ts      cpu  51%  2.364 ms/req  rss 215/259 MB (cgroup 212)  fail 0 drop 0  || small p50 58.9 p99 153 | large p50 66.9 p99 164 | batch p50 98.1 p99 227 | burst-large p50 85.1 p99 251
+  ts-bun  cpu  26%  1.186 ms/req  rss 78/188 MB (cgroup 155)  fail 0 drop 0  || small p50 51.5 p99 89 | large p50 60.7 p99 95 | batch p50 84.0 p99 127 | burst-large p50 60.1 p99 121
+  go      cpu  29%  1.322 ms/req  rss 72/94 MB (cgroup 88)  fail 0 drop 0  || small p50 51.1 p99 86 | large p50 59.1 p99 96 | batch p50 84.7 p99 118 | burst-large p50 59.8 p99 121
+  rust    cpu  23%  1.050 ms/req  rss 54/74 MB (cgroup 73)  fail 0 drop 0  || small p50 50.9 p99 83 | large p50 58.9 p99 96 | batch p50 82.6 p99 121 | burst-large p50 58.9 p99 126
+rep 10 order: ts go rust ts-bun
+  ts      cpu  52%  2.382 ms/req  rss 215/259 MB (cgroup 212)  fail 0 drop 0  || small p50 60.0 p99 157 | large p50 68.3 p99 168 | batch p50 100.5 p99 209 | burst-large p50 89.4 p99 237
+  go      cpu  29%  1.345 ms/req  rss 72/95 MB (cgroup 88)  fail 0 drop 0  || small p50 51.2 p99 90 | large p50 59.4 p99 96 | batch p50 80.9 p99 121 | burst-large p50 60.0 p99 113
+  rust    cpu  23%  1.057 ms/req  rss 55/73 MB (cgroup 72)  fail 0 drop 0  || small p50 51.0 p99 80 | large p50 57.1 p99 90 | batch p50 81.0 p99 111 | burst-large p50 59.1 p99 100
+  ts-bun  cpu  29%  1.328 ms/req  rss 76/246 MB (cgroup 212)  fail 0 drop 0  || small p50 55.1 p99 123 | large p50 67.4 p99 132 | batch p50 90.7 p99 152 | burst-large p50 66.5 p99 178
+done: results/fair/prodlike
+
+##### lowmem (512 MB) — 22:39:49
+config {"LABEL":"fair/lowmem","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":14,"WARMUP":15,"DURATION":150,"MIX":[{"payload":"small","rate":200},{"payload":"large","rate":6},{"payload":"batch","rate":2}],"BURSTS":[{"payload":"large","rate":40,"seconds":15,"every":50}],"DEPS":"proxy","LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"MEMORY":"512m","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: rust ts ts-bun go
+  rust    cpu  23%  1.078 ms/req  rss 57/78 MB (cgroup 75)  fail 0 drop 0  || small p50 50.8 p99 81 | large p50 57.7 p99 92 | batch p50 82.1 p99 104 | burst-large p50 58.7 p99 106 (already done)
+  ts      cpu  65%  2.999 ms/req  rss 196/268 MB (cgroup 224)  fail 0 drop 0  || small p50 70.3 p99 350 | large p50 77.6 p99 392 | batch p50 124.3 p99 359 | burst-large p50 167.3 p99 578 (already done)
+  ts-bun  cpu  28%  1.276 ms/req  rss 77/225 MB (cgroup 189)  fail 0 drop 0  || small p50 53.0 p99 94 | large p50 62.0 p99 104 | batch p50 88.9 p99 137 | burst-large p50 62.0 p99 144 (already done)
+  go      cpu  32%  1.498 ms/req  rss 71/106 MB (cgroup 99)  fail 0 drop 0  || small p50 53.9 p99 100 | large p50 62.4 p99 109 | batch p50 90.5 p99 129 | burst-large p50 62.7 p99 174 (already done)
+rep 2 order: ts-bun rust go ts
+  ts-bun  cpu  30%  1.371 ms/req  rss 77/216 MB (cgroup 180)  fail 0 drop 0  || small p50 55.4 p99 111 | large p50 65.1 p99 124 | batch p50 92.3 p99 148 | burst-large p50 67.1 p99 159 (already done)
+  rust    cpu  26%  1.215 ms/req  rss 59/83 MB (cgroup 81)  fail 0 drop 0  || small p50 54.1 p99 106 | large p50 59.9 p99 107 | batch p50 86.8 p99 120 | burst-large p50 62.8 p99 216 (already done)
+  go      cpu  34%  1.552 ms/req  rss 73/104 MB (cgroup 98)  fail 0 drop 0  || small p50 56.5 p99 202 | large p50 63.6 p99 182 | batch p50 86.2 p99 249 | burst-large p50 69.2 p99 292 (already done)
+  ts      cpu  67%  3.079 ms/req  rss 220/322 MB (cgroup 278)  fail 0 drop 0  || small p50 80.4 p99 737 | large p50 90.0 p99 777 | batch p50 128.9 p99 782 | burst-large p50 215.4 p99 1102 (already done)
+rep 3 order: ts rust ts-bun go
+  ts      cpu  66%  3.063 ms/req  rss 220/295 MB (cgroup 251)  fail 0 drop 0  || small p50 78.4 p99 591 | large p50 87.0 p99 695 | batch p50 126.6 p99 690 | burst-large p50 229.6 p99 808 (already done)
+  rust    cpu  26%  1.220 ms/req  rss 58/77 MB (cgroup 75)  fail 0 drop 0  || small p50 55.3 p99 102 | large p50 63.5 p99 119 | batch p50 89.7 p99 139 | burst-large p50 64.7 p99 157 (already done)
+  ts-bun  cpu  30%  1.388 ms/req  rss 76/227 MB (cgroup 213)  fail 0 drop 0  || small p50 56.3 p99 124 | large p50 65.7 p99 145 | batch p50 93.8 p99 165 | burst-large p50 68.3 p99 196 (already done)
+  go      cpu  33%  1.533 ms/req  rss 71/100 MB (cgroup 105)  fail 0 drop 0  || small p50 54.9 p99 105 | large p50 61.8 p99 107 | batch p50 85.7 p99 143 | burst-large p50 64.9 p99 157 (already done)
+done: results/fair/lowmem
+
+##### inflight — 22:39:50
+config {"LABEL":"fair/inflight","LANGS":["ts","ts-bun","go","rust"],"REPS":3,"SEED":15,"WARMUP":10,"DURATION":90,"MIX":[{"payload":"large","rate":40}],"BURSTS":[],"DEPS":"proxy","LAT":{"s3":[2000,0],"pg":[0,1],"redis":[0,0]},"MEMORY":"2g","S3_INTEGRITY":"off","LOAD":{"idemEvery":10,"replayEvery":5},"PIN":{"server":"3","loadgen":"2","deps":"0-1"},"cpu":"cores 3"}
+rep 1 order: rust ts go ts-bun
+  rust    cpu  23%  5.830 ms/req  rss 155/160 MB (cgroup 163)  fail 0 drop 0  || large p50 2014.6 p99 2036 (already done)
+  ts      cpu  38%  9.878 ms/req  rss 529/561 MB (cgroup 564)  fail 0 drop 0  || large p50 2018.1 p99 2068 (already done)
+  go      cpu  21%  5.343 ms/req  rss 199/205 MB (cgroup 195)  fail 0 drop 0  || large p50 2012.5 p99 2031 (already done)
+  ts-bun  cpu  29%  7.408 ms/req  rss 504/740 MB (cgroup 705)  fail 0 drop 0  || large p50 2015.3 p99 2036 (already done)
+rep 2 order: go ts ts-bun rust
+  go      cpu  22%  5.627 ms/req  rss 198/206 MB (cgroup 197)  fail 0 drop 0  || large p50 2014.2 p99 2035 (already done)
+  ts      cpu  39%  9.995 ms/req  rss 519/559 MB (cgroup 511)  fail 0 drop 0  || large p50 2019.6 p99 2073 (already done)
+  ts-bun  cpu  28%  7.292 ms/req  rss 511/751 MB (cgroup 716)  fail 0 drop 0  || large p50 2015.3 p99 2037 (already done)
+  rust    cpu  23%  5.904 ms/req  rss 154/160 MB (cgroup 156)  fail 0 drop 0  || large p50 2015.3 p99 2038 (already done)
+rep 3 order: ts-bun rust ts go
+  ts-bun  cpu  28%  7.324 ms/req  rss 508/781 MB (cgroup 746)  fail 0 drop 0  || large p50 2015.5 p99 2038 (already done)
+  rust    cpu  23%  5.921 ms/req  rss 154/161 MB (cgroup 156)  fail 0 drop 0  || large p50 2015.7 p99 2046 (already done)
+  ts      cpu  38%  9.845 ms/req  rss 519/555 MB (cgroup 507)  fail 0 drop 0  || large p50 2018.1 p99 2071 (already done)
+  go      cpu  18%  4.781 ms/req  rss 198/204 MB (cgroup 195)  fail 0 drop 0  || large p50 2009.8 p99 2020 (already done)
+done: results/fair/inflight
+
+##### done — 22:39:51
+ Container mailbench-s3-1 Running 
+ Container mailbench-redis-1 Running 
+ Container mailbench-postgres-1 Running 
+ Container mailbench-s3-1 Waiting 
+ Container mailbench-redis-1 Waiting 
+ Container mailbench-postgres-1 Waiting 
+ Container mailbench-redis-1 Healthy 
+ Container mailbench-postgres-1 Healthy 
+ Container mailbench-s3-1 Healthy 
+
+##### capacity — 22:39:51
+config {"LABEL":"fair/capacity","STEP":30,"SLO_P99_MS":500,"BISECT":3,"K_MAX":16,"MIX":[{"payload":"small","rate":200},{"payload":"large","rate":6},{"payload":"batch","rate":2}],"LAT":{"s3":[40,20],"pg":[2,1],"redis":[1,0]},"LANGS":["ts","ts-bun","go","rust"],"SEED":"16","PIN":{"server":"3","loadgen":"2","deps":"0-1"}}
+order: ts-bun rust go ts
+  ts-bun  k= 1.000 PASS cpu  21% loadgen 26% rss 68 MB  small p99 75 | large p99 83 | batch p99 101
+  ts-bun  k= 2.000 PASS cpu  31% loadgen 41% rss 67 MB  small p99 84 | large p99 99 | batch p99 135
+  ts-bun  k= 4.000 PASS cpu  45% loadgen 58% rss 62 MB  small p99 111 | large p99 116 | batch p99 168
+  ts-bun  k= 8.000 FAIL cpu  68% loadgen 88% rss 93 MB  small p99 1561 | large p99 1756 | batch p99 1586  <- small p99 1561 ms, large p99 1756 ms, batch p99 1586 ms, 2525 requests not sent in time
+  ts-bun  k= 6.000 FAIL cpu  59% loadgen 73% rss 82 MB  small p99 873 | large p99 899 | batch p99 921  <- small p99 873 ms, large p99 899 ms, batch p99 921 ms
+  ts-bun  k= 5.000 FAIL cpu  55% loadgen 71% rss 74 MB  small p99 458 | large p99 464 | batch p99 679  <- batch p99 679 ms
+  ts-bun  k= 4.500 FAIL cpu  54% loadgen 72% rss 78 MB  small p99 618 | large p99 602 | batch p99 750  <- small p99 618 ms, large p99 602 ms, batch p99 750 ms
+ts-bun  capacity k=4.000  (~832 req/s of the mix within p99 <= 500 ms, no failures)
+  rust    k= 1.000 PASS cpu  23% loadgen 44% rss 42 MB  small p99 96 | large p99 113 | batch p99 151
+  rust    k= 2.000 PASS cpu  35% loadgen 52% rss 62 MB  small p99 101 | large p99 111 | batch p99 138
+  rust    k= 4.000 PASS cpu  52% loadgen 64% rss 99 MB  small p99 206 | large p99 223 | batch p99 297
+  rust    k= 8.000 FAIL cpu  75% loadgen 80% rss 222 MB  small p99 2908 | large p99 3114 | batch p99 3090  <- small p99 2908 ms, large p99 3114 ms, batch p99 3090 ms, 14390 requests not sent in time
+  rust    k= 6.000 FAIL cpu  67% loadgen 71% rss 224 MB  small p99 1329 | large p99 1384 | batch p99 1398  <- small p99 1329 ms, large p99 1384 ms, batch p99 1398 ms
+  rust    k= 5.000 PASS cpu  57% loadgen 61% rss 224 MB  small p99 391 | large p99 444 | batch p99 468
+  rust    k= 5.500 FAIL cpu  61% loadgen 63% rss 224 MB  small p99 656 | large p99 914 | batch p99 918  <- small p99 656 ms, large p99 914 ms, batch p99 918 ms
+rust    capacity k=5.000  (~1040 req/s of the mix within p99 <= 500 ms, no failures)
+  go      k= 1.000 PASS cpu  22% loadgen 23% rss 50 MB  small p99 74 | large p99 86 | batch p99 99
+  go      k= 2.000 PASS cpu  37% loadgen 38% rss 84 MB  small p99 84 | large p99 100 | batch p99 116
+  go      k= 4.000 PASS cpu  60% loadgen 56% rss 126 MB  small p99 249 | large p99 257 | batch p99 444
+  go      k= 8.000 FAIL cpu  83% loadgen 69% rss 223 MB  small p99 2806 | large p99 2801 | batch p99 2749  <- small p99 2806 ms, large p99 2801 ms, batch p99 2749 ms, 18061 requests not sent in time
+  go      k= 6.000 FAIL cpu  81% loadgen 69% rss 211 MB  small p99 1957 | large p99 1957 | batch p99 1976  <- small p99 1957 ms, large p99 1957 ms, batch p99 1976 ms, 738 requests not sent in time
+  go      k= 5.000 PASS cpu  73% loadgen 63% rss 158 MB  small p99 336 | large p99 365 | batch p99 433
+  go      k= 5.500 FAIL cpu  79% loadgen 68% rss 167 MB  small p99 1827 | large p99 1910 | batch p99 1887  <- small p99 1827 ms, large p99 1910 ms, batch p99 1887 ms, 136 requests not sent in time
+go      capacity k=5.000  (~1040 req/s of the mix within p99 <= 500 ms, no failures)
+  ts      k= 1.000 PASS cpu  46% loadgen 35% rss 183 MB  small p99 111 | large p99 127 | batch p99 159
+  ts      k= 2.000 PASS cpu  68% loadgen 48% rss 194 MB  small p99 174 | large p99 206 | batch p99 227
+  ts      k= 4.000 FAIL cpu  90% loadgen 54% rss 572 MB  small p99 3874 | large p99 9557 | batch p99 9497  <- small p99 3874 ms, large p99 9557 ms, batch p99 9497 ms, 3216 requests not sent in time
+  ts      k= 3.000 PASS cpu  86% loadgen 49% rss 427 MB  small p99 293 | large p99 314 | batch p99 337
+  ts      k= 3.500 FAIL cpu  91% loadgen 53% rss 490 MB  small p99 1865 | large p99 1895 | batch p99 1908  <- small p99 1865 ms, large p99 1895 ms, batch p99 1908 ms
+  ts      k= 3.250 FAIL cpu  90% loadgen 51% rss 456 MB  small p99 581 | large p99 594 | batch p99 632  <- small p99 581 ms, large p99 594 ms, batch p99 632 ms
+ts      capacity k=3.000  (~624 req/s of the mix within p99 <= 500 ms, no failures)
+wrote results/fair/capacity/summary.json
+
+##### done — 22:57:44
+######## all done — 2026-11-28 22:57:44

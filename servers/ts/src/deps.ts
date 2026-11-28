@@ -17,7 +17,21 @@ function realDeps(cfg: Config): Deps {
     credentials: { accessKeyId: cfg.s3AccessKey, secretAccessKey: cfg.s3SecretKey },
     // The default agent caps S3 at 50 sockets; a batch fans out 50 uploads at once.
     requestHandler: { httpAgent: { keepAlive: true, maxSockets: 256 } },
+    ...(cfg.s3Integrity === 'off' ? { requestChecksumCalculation: 'WHEN_REQUIRED' as const } : {}),
   });
+  if (cfg.s3Integrity === 'off') {
+    // The signer uses an x-amz-content-sha256 header that is already set instead of hashing the body.
+    s3.middlewareStack.add(
+      (next) => async (args) => {
+        const req = args.request;
+        if (typeof req === 'object' && req !== null && 'headers' in req) {
+          (req.headers as Record<string, string>)['x-amz-content-sha256'] = 'UNSIGNED-PAYLOAD';
+        }
+        return next(args);
+      },
+      { step: 'build', name: 'unsignedPayload' },
+    );
+  }
 
   return {
     async rateLimit(apiKey) {

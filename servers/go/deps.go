@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
+	v4 "github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	awshttp "github.com/aws/aws-sdk-go-v2/aws/transport/http"
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
@@ -33,6 +34,9 @@ type deps interface {
 
 type config struct {
 	mode, redisURL, databaseURL, s3Endpoint, s3Bucket, s3AccessKey, s3SecretKey string
+	// "sdk": the AWS SDK defaults (SHA-256 payload signature + CRC32 checksum over plain HTTP).
+	// "off": unsigned payload and no checksum, which is what Bun's S3 client always sends.
+	s3Integrity string
 	pgPoolSize                                                                  int32
 	rateLimit                                                                   int64
 }
@@ -75,13 +79,18 @@ func newRealDeps(ctx context.Context, cfg config) (*realDeps, error) {
 		t.MaxIdleConns = 1024
 		t.MaxIdleConnsPerHost = 1024
 	})
-	client := s3.New(s3.Options{
+	opts := s3.Options{
 		HTTPClient:   httpClient,
 		BaseEndpoint: aws.String(cfg.s3Endpoint),
 		Region:       "us-east-1",
 		UsePathStyle: true,
 		Credentials:  credentials.NewStaticCredentialsProvider(cfg.s3AccessKey, cfg.s3SecretKey, ""),
-	})
+	}
+	if cfg.s3Integrity == "off" {
+		opts.RequestChecksumCalculation = aws.RequestChecksumCalculationWhenRequired
+		opts.APIOptions = append(opts.APIOptions, v4.SwapComputePayloadSHA256ForUnsignedPayloadMiddleware)
+	}
+	client := s3.New(opts)
 	return &realDeps{cfg: cfg, redis: redis.NewClient(ropts), pg: pool, s3: client}, nil
 }
 

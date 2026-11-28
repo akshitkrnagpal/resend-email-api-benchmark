@@ -7,10 +7,14 @@ import { fileURLToPath } from 'node:url';
 
 interface Stat { median: number; min: number; max: number; n: number }
 type Entry = Record<string, Stat | number>;
+interface Mix { payload: string; rate: number }
+interface SetSummary { config: { MIX: Mix[] } | null; summary: Record<string, Entry> }
 interface Summary {
-  main: Record<string, Record<string, Record<string, Entry>>>;
-  prodlike: Record<string, Entry>;
-  inflight: Record<string, Entry>;
+  mainRate: Record<string, number>;
+  main: Record<string, Record<string, Entry>>;
+  prodlike: SetSummary | null;
+  lowmem: SetSummary | null;
+  inflight: SetSummary | null;
 }
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'results', 'fair');
@@ -32,25 +36,25 @@ const ROWS: Row[] = [
   {
     title: 'CPU time per request', note: 'ms · lower is better · same fixed load for all four',
     panels: [
-      { label: 'Small email (2 KB) · 785 req/s', get: (l) => asStat(s.main.small?.fixed?.[l]?.cpuMsPerReq), fmt: ms },
-      { label: 'Large email (730 KB) · 56 req/s', get: (l) => asStat(s.main.large?.fixed?.[l]?.cpuMsPerReq), fmt: ms },
-      { label: 'Batch of 50 · 18 req/s', get: (l) => asStat(s.main.batch?.fixed?.[l]?.cpuMsPerReq), fmt: ms },
+      { label: `Small emails (~2 KB) · ${s.mainRate.small} req/s`, get: (l) => asStat(s.main.small?.[l]?.cpuMsPerReq), fmt: ms },
+      { label: `Large emails (~700 KB) · ${s.mainRate.large} req/s`, get: (l) => asStat(s.main.large?.[l]?.cpuMsPerReq), fmt: ms },
+      { label: `Batches (~50 emails) · ${s.mainRate.batch} req/s`, get: (l) => asStat(s.main.batch?.[l]?.cpuMsPerReq), fmt: ms },
     ],
   },
   {
     title: 'Memory per task', note: 'MB · lower is better',
     panels: [
-      { label: 'Production-like, typical', get: (l) => asStat(s.prodlike[l]?.typicalRssMb), fmt: mb },
-      { label: 'Production-like, peak (container)', get: (l) => asStat(s.prodlike[l]?.cgroupPeakMb), fmt: mb },
-      { label: '~112 large emails in flight, typical', get: (l) => asStat(s.inflight[l]?.typicalRssMb), fmt: mb },
+      { label: 'Production-like, typical', get: (l) => asStat(s.prodlike?.summary[l]?.typicalRssMb), fmt: mb },
+      { label: 'Production-like, peak (container)', get: (l) => asStat(s.prodlike?.summary[l]?.cgroupPeakMb), fmt: mb },
+      { label: `~${2 * (s.inflight?.config?.MIX[0]?.rate ?? 0)} large emails in flight, typical`, get: (l) => asStat(s.inflight?.summary[l]?.typicalRssMb), fmt: mb },
     ],
   },
   {
     title: 'Latency, production-like', note: 'ms · lower is better · S3 ~40 ms, Postgres 2 ms, Redis 1 ms',
     panels: [
-      { label: 'Small email, median', get: (l) => asStat(s.prodlike[l]?.['small.p50ms']), fmt: ms },
-      { label: 'Small email, p99', get: (l) => asStat(s.prodlike[l]?.['small.p99ms']), fmt: ms },
-      { label: 'Large email, median', get: (l) => asStat(s.prodlike[l]?.['large.p50ms']), fmt: ms },
+      { label: 'Small email, median', get: (l) => asStat(s.prodlike?.summary[l]?.['small.p50ms']), fmt: ms },
+      { label: 'Small email, p99', get: (l) => asStat(s.prodlike?.summary[l]?.['small.p99ms']), fmt: ms },
+      { label: 'Large email in a burst, p99', get: (l) => asStat(s.prodlike?.summary[l]?.['burst-large.p99ms']), fmt: ms },
     ],
   },
 ];
@@ -73,7 +77,7 @@ for (const l of LANGS) {
   out.push(`<rect x="${lx}" y="50" width="10" height="10" rx="2" fill="${l.color}"/><text x="${lx + 15}" y="59" font-size="12" fill="#52514e">${l.label}</text>`);
   lx += 15 + l.label.length * 7 + 22;
 }
-out.push(`<text x="${W - PAD}" y="59" font-size="11" fill="#7a7974" text-anchor="end">median of 3 runs (line: min–max) · 1 CPU / 2 GB per server</text>`);
+out.push(`<text x="${W - PAD}" y="59" font-size="11" fill="#7a7974" text-anchor="end">median of ${asStat(s.main.small?.ts?.cpuMsPerReq)?.n ?? '?'} runs (line: min–max) · one dedicated core / 2 GB per server</text>`);
 
 ROWS.forEach((row, ri) => {
   const y0 = HEADER_H + ri * SECTION_H;

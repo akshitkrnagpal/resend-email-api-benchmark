@@ -1,8 +1,16 @@
 // Generates deterministic benchmark payloads into bench/payloads/.
-//   small.json  typical transactional email (~5 KB, HTML only, so HTML->text runs)
+//   small.json  typical transactional email (2 KB, HTML only, so HTML->text runs)
 //   large.json  newsletter HTML (~60 KB) + a 150 KB attachment sent as a serialized Node
-//               Buffer and a 100 KB base64 attachment wrapped at 76 columns (~800 KB body)
+//               Buffer and a 100 KB base64 attachment wrapped at 76 columns (732 KB body)
 //   batch.json  50 small emails for POST /emails/batch
+// and, for the load generator, pools of varied request bodies (JSON arrays of body strings) that
+// it sends round-robin, so no server is measured on one repeated request:
+//   small.pool.json  64 transactional emails, 2.0-2.8 KB: different recipients and lengths, a
+//                    quarter with their own `text` (no HTML->text), a fifth with cc and reply_to
+//   large.pool.json  16 newsletters, 366-889 KB (707 KB on average): 30-90 KB of HTML, and either
+//                    a 75-225 KB serialized-Buffer attachment plus a base64 one (12 of 16) or two
+//                    base64 attachments (4 of 16)
+//   batch.pool.json  16 batches of 10-100 small emails (50 on average, 117 KB)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +35,7 @@ function randomBytes(n: number, seed: number): Buffer {
   return b;
 }
 
-function transactionalHtml(name: string, code: string): string {
+function transactionalHtml(name: string, code: string, extra = 0): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,7 +64,9 @@ function transactionalHtml(name: string, code: string): string {
         <li>Connect your domain</li>
         <li>Send your first email in &lt;5 minutes</li>
       </ul>
-      <hr>
+${Array.from({ length: extra }, (_, k) => `      <p>Tip ${k + 1}: you can verify a domain, create an API key and send a test email from the dashboard.
+         Need help? Reply to this message or read the docs at https://acme.dev/docs/getting-started#step-${k + 1}.</p>
+`).join('')}      <hr>
       <p class="muted">If you didn&#39;t create an account, you can safely ignore this email.<br>
          &copy; 2026 Acme Inc. &middot; 2261 Market Street #5039, San Francisco, CA 94114</p>
     </td></tr>
@@ -81,8 +91,8 @@ function smallEmail(i: number): Record<string, unknown> {
   };
 }
 
-function newsletterHtml(): string {
-  const rnd = mulberry32(42);
+function newsletterHtml(sections = 60, seed = 42): string {
+  const rnd = mulberry32(seed);
   const words = ['email', 'deliverability', 'domain', 'DKIM', 'SPF', 'API', 'webhook', 'broadcast',
     'audience', 'template', 'React', 'latency', 'inbox', 'open-rate', 'bounce', 'Go', 'Node'];
   const sentence = () => {
@@ -93,7 +103,7 @@ function newsletterHtml(): string {
   };
   const parts: string[] = ['<html><head><title>Weekly</title><style>p{margin:0 0 12px}</style></head><body>'];
   parts.push('<div data-skip-in-text="true"><div>preheader</div> hidden &amp; nested</div>');
-  for (let s = 0; s < 60; s++) {
+  for (let s = 0; s < sections; s++) {
     parts.push(`<h2>Section ${s + 1}: ${sentence()}</h2>`);
     parts.push(`<p>${sentence()} ${sentence()} <a href="https://acme.dev/blog/${s}">Read more &rarr;</a></p>`);
     parts.push(`<table><tr><td>${sentence()}</td><td><b>${sentence()}</b></td></tr></table>`);
@@ -131,3 +141,59 @@ const write = (name: string, v: unknown) => {
 write('small.json', smallEmail(1));
 write('large.json', large);
 write('batch.json', batch);
+
+// ---- pools for the load generator
+
+function smallVariant(i: number): Record<string, unknown> {
+  const e = smallEmail(1000 + i);
+  const code = String(100000 + (((1000 + i) * 7919) % 900000));
+  e.html = transactionalHtml(`User ${1000 + i}`, code, i % 4);
+  if (i % 4 === 3) e.text = `Welcome to Acme, User ${1000 + i}! Your verification code is ${code}.`;
+  if (i % 5 === 2) {
+    e.cc = ['billing@example.com'];
+    e.reply_to = 'Acme Support <support@acme.dev>';
+  }
+  return e;
+}
+
+const wrap76 = (b: Buffer) => (b.toString('base64').match(/.{1,76}/g) ?? []).join('\n');
+
+function largeVariant(i: number): Record<string, unknown> {
+  const kb = 1024;
+  const html = newsletterHtml(30 + ((i * 37) % 61), 100 + i);
+  const attachments = i % 4 === 3
+    // No number array: both attachments are base64 strings, as most HTTP clients send them.
+    ? [
+      { filename: 'report.pdf', content: wrap76(randomBytes((300 + ((i * 53) % 200)) * kb, 200 + i)) },
+      { filename: 'logo.png', content: randomBytes((50 + ((i * 29) % 100)) * kb, 300 + i).toString('base64') },
+    ]
+    : [
+      { filename: 'report.pdf', content: JSON.parse(JSON.stringify(randomBytes((75 + ((i * 41) % 151)) * kb, 200 + i))) as unknown },
+      { filename: 'logo.png', content: wrap76(randomBytes((50 + ((i * 29) % 100)) * kb, 300 + i)) },
+    ];
+  return {
+    from: 'Acme Weekly <newsletter@acme.dev>',
+    to: [`reader${i}@example.com`],
+    cc: ['archive@acme.dev'],
+    subject: `This week at Acme #${i}`,
+    html,
+    attachments,
+    tags: [{ name: 'category', value: 'newsletter' }],
+  };
+}
+
+const BATCH_SIZES = [50, 10, 100, 25, 75, 40, 60, 30, 70, 20, 80, 45, 55, 35, 65, 40];
+function batchVariant(i: number): Record<string, unknown>[] {
+  return Array.from({ length: BATCH_SIZES[i] }, (_, k) => smallVariant(i * 7 + k));
+}
+
+const writePool = (name: string, items: unknown[]) => {
+  const bodies = items.map((v) => JSON.stringify(v));
+  writeFileSync(join(outDir, name), JSON.stringify(bodies));
+  const sizes = bodies.map((b) => Buffer.byteLength(b) / 1024);
+  const mean = sizes.reduce((a, b) => a + b, 0) / sizes.length;
+  console.log(`${name}: ${bodies.length} bodies, ${Math.min(...sizes).toFixed(1)}-${Math.max(...sizes).toFixed(1)} KB (mean ${mean.toFixed(1)} KB)`);
+};
+writePool('small.pool.json', Array.from({ length: 64 }, (_, i) => smallVariant(i)));
+writePool('large.pool.json', Array.from({ length: 16 }, (_, i) => largeVariant(i)));
+writePool('batch.pool.json', Array.from({ length: 16 }, (_, i) => batchVariant(i)));

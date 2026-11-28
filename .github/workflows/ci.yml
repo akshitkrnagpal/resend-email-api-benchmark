@@ -1,0 +1,39 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - name: Typecheck
+        run: |
+          (cd servers/ts && npm ci && npm run typecheck)
+          (cd bench && npm ci && npm run typecheck)
+      - name: Build the four server images
+        run: |
+          docker build -t mailbench-ts servers/ts
+          docker build -t mailbench-ts-bun -f servers/ts/Dockerfile.bun servers/ts
+          docker build -t mailbench-go servers/go
+          docker build -t mailbench-rust servers/rust
+      - name: Start Redis, Postgres and S3
+        run: docker compose -p mailbench up -d --wait
+      - name: Parity (status, body, Postgres row and S3 object identical across all four)
+        run: |
+          cd bench
+          node payloads.ts
+          bash parity.sh
+      - name: Same S3 upload work in every server
+        run: cd bench && node s3check.ts
+      - name: Smoke-run the benchmark harness
+        run: |
+          cd bench
+          SERVER_CPUS= LOADGEN_CPUS= DEPS_CPUS= LABEL=ci-smoke MIX=small:50,large:2,batch:1 BURSTS=large:5:3:10 \
+            DEPS=proxy REPS=1 WARMUP=3 DURATION=10 node scenario.ts
